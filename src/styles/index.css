@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* ─── Brand Token Variables ─────────────────────────────────────────────── */
+:root {
+  --primary:       #0e2746;
+  --luba-navy:     #0e2746;
+  --luba-slate:    #a7b0be;
+  --luba-light:    #e8ecf2;
+  --luba-white:    #ffffff;
+  --ink:           #0e2746;
+  --background:    rgba(255, 255, 255, 0.58);
+  --surface:       rgba(255, 255, 255, 0.58);
+  --line:          #a7b0be;
+  --muted:         #a7b0be;
+  --family-sans:   "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-sans:          var(--family-sans);
+  --color-primary:      var(--primary);
+  --color-luba-navy:    var(--luba-navy);
+  --color-luba-slate:   var(--luba-slate);
+  --color-luba-light:   var(--luba-light);
+  --color-luba-white:   var(--luba-white);
+  --color-ink:          var(--ink);
+  --color-background:   var(--background);
+  --color-surface:      var(--surface);
+  --color-line:         var(--line);
+  --color-muted:        var(--muted);
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background-color: transparent;
+    color: #0e2746;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #f4f6f9;
+    background-image: url('/bg.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #0e2746;
+    font-family: var(--family-sans);
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Tabular numbers for all numeric / metric contexts */
+  .tabular-nums,
+  [data-tabular],
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Precision scrollbar — Navy thumb on white track */
+  ::-webkit-scrollbar       { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: rgba(255,255,255,0.6); }
+  ::-webkit-scrollbar-thumb {
+    background: #a7b0be;
+    border-radius: 3px;
+    transition: background 0.2s;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #0e2746; }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0e2746;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: #0e2746;
+    color: #ffffff;
+  }
+}
+
+/* ─── Utility: Architectural Grid Background ─────────────────────────────── */
+.bg-architect-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right,  rgba(167, 176, 190, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 176, 190, 0.18) 1px, transparent 1px);
+}
+
+.bg-dot-matrix {
+  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(167, 176, 190, 0.28) 1.2px, transparent 1.2px);
+}
+
+/* ─── Utility: Kicker Label ──────────────────────────────────────────────── */
+@utility kicker {
+  font-family: var(--family-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: #0e2746;
+}
+
+/* ─── Utility: Surface Cards ─────────────────────────────────────────────── */
+@utility card-surface {
+  background-color: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(2px);
+  border: 1px solid #a7b0be;
+  border-radius: 1rem;
+}
+
+@utility card-surface-navy {
+  background-color: #0e2746;
+  border: 1px solid rgba(167, 176, 190, 0.35);
+  border-radius: 1rem;
+}
