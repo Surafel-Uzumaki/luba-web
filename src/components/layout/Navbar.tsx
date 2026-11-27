@@ -86,25 +86,28 @@ export function Navbar() {
         </nav>
 
         {/* Right CTA */}
-        <div className="hidden items-center gap-3 md:flex">
-          <Button
-            to={paths.register}
-            variant="secondary"
-            size="sm"
-            className="font-semibold"
+        <div className="hidden items-center gap-2 md:flex">
+          {/* Register — pill with animated icon */}
+          <a
+            href={paths.register}
+            className="group relative inline-flex items-center gap-2 rounded-full border-2 border-[#0E2746]/20 bg-[#E8ECF2] px-4 py-2 text-xs font-bold tracking-wide text-[#0E2746] transition-all duration-200 hover:border-[#0E2746] hover:bg-[#E8ECF2] hover:shadow-md select-none"
           >
-            <FiBookOpen className="h-3.5 w-3.5" />
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0E2746] transition-transform duration-200 group-hover:scale-110">
+              <FiBookOpen className="h-3 w-3 text-[#E8ECF2]" />
+            </span>
             <span>Register</span>
-          </Button>
-          <Button
-            to={paths.contact}
-            variant="primary"
-            size="sm"
-            className="group font-semibold"
+          </a>
+
+          {/* Inquire — solid pill with animated arrow */}
+          <a
+            href={paths.contact}
+            className="group inline-flex items-center gap-2 rounded-full bg-[#0E2746] px-5 py-2 text-xs font-bold tracking-wide text-[#E8ECF2] shadow-sm transition-all duration-200 hover:shadow-lg hover:scale-[1.03] select-none"
           >
             <span>Inquire</span>
-            <FiArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-          </Button>
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E8ECF2]/15 transition-transform duration-200 group-hover:translate-x-0.5">
+              <FiArrowRight className="h-3 w-3 text-[#E8ECF2]" />
+            </span>
+          </a>
         </div>
 
         {/* Mobile Hamburger Toggle */}
