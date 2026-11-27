@@ -8,20 +8,20 @@ type Variant = "primary" | "secondary" | "outline" | "white" | "ghost";
 const variants: Record<Variant, string> = {
   primary:
     "bg-[#0E2746] text-[#FFFFFF] border border-[#0E2746] " +
-    "hover:bg-[#0E2746]/90 hover:border-[#0E2746]/90 " +
-    "active:translate-y-px active:scale-[0.99] shadow-sm",
+    "hover:bg-[#0E2746]/90 hover:border-[#0E2746]/90 hover:shadow-lg hover:-translate-y-0.5 " +
+    "active:translate-y-px active:scale-[0.99] shadow-md transition-shadow",
   secondary:
     "bg-white/55 text-[#0E2746] border border-[#A7B0BE] " +
-    "hover:border-[#0E2746] hover:bg-white/70 " +
-    "active:translate-y-px active:scale-[0.99] shadow-2xs",
+    "hover:border-[#0E2746] hover:bg-white/70 hover:shadow-md hover:-translate-y-0.5 " +
+    "active:translate-y-px active:scale-[0.99] shadow-sm transition-shadow",
   outline:
     "bg-transparent text-[#0E2746] border border-[#0E2746] " +
-    "hover:bg-[#0E2746] hover:text-[#FFFFFF] " +
+    "hover:bg-[#0E2746] hover:text-[#FFFFFF] hover:shadow-md " +
     "active:translate-y-px active:scale-[0.99]",
   white:
     "bg-[#FFFFFF] text-[#0E2746] border border-[#E8ECF2] " +
-    "hover:bg-[#E8ECF2] hover:border-[#A7B0BE] " +
-    "active:translate-y-px active:scale-[0.99] shadow-xs",
+    "hover:bg-[#E8ECF2] hover:border-[#A7B0BE] hover:shadow-md " +
+    "active:translate-y-px active:scale-[0.99] shadow-sm",
   ghost:
     "bg-transparent text-[#0E2746] border border-transparent " +
     "hover:bg-white/55 hover:border-[#A7B0BE] " +

@@ -66,18 +66,31 @@ export function ProductsSection() {
         </div>
 
         {/* Right Column: Capabilities Cards */}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.08 } },
+          }}
+          className="grid gap-4 sm:grid-cols-2"
+        >
           {cafeProduct.capabilities.map((cap, index) => {
             const Icon = capabilityIcons[index % capabilityIcons.length];
             return (
               <motion.div
                 key={cap.title}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.15 }}
-                className="rounded-2xl border border-[#A7B0BE] bg-white/40 p-6 shadow-2xs hover:border-[#0E2746] hover:shadow-md transition-all group flex flex-col justify-between"
+                variants={{
+                  hidden: { opacity: 0, y: 14 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.25, 0.1, 0.25, 1] } },
+                }}
+                whileHover={{ y: -4, boxShadow: "0 8px 30px rgba(14,39,70,0.12)" }}
+                transition={{ duration: 0.2 }}
+                className="shine-effect rounded-2xl border border-[#A7B0BE] bg-white/40 p-6 shadow-sm hover:border-[#0E2746] transition-all group flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E2746] text-[#FFFFFF] group-hover:bg-[#0E2746] transition-colors">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E2746] text-[#FFFFFF] group-hover:scale-110 transition-transform duration-200">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-4 font-sans text-xl font-semibold text-[#0E2746]">
@@ -92,7 +105,15 @@ export function ProductsSection() {
           })}
 
           {/* Architectural isolation callout card */}
-          <div className="rounded-2xl border-2 border-[#0E2746] bg-[#0E2746] p-6 text-[#FFFFFF] flex flex-col justify-between">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 14 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.38, ease: [0.25, 0.1, 0.25, 1] } },
+            }}
+            whileHover={{ scale: 1.02 }}
+            transition={{ duration: 0.2 }}
+            className="rounded-2xl border-2 border-[#0E2746] bg-[#0E2746] p-6 text-[#FFFFFF] flex flex-col justify-between shadow-lg"
+          >
             <div>
               <div className="flex items-center gap-2 text-xs font-sans uppercase tracking-wider text-[#A7B0BE]">
                 <FiDatabase className="h-4 w-4" />
@@ -108,8 +129,8 @@ export function ProductsSection() {
             <div className="mt-6 pt-4 border-t border-[#A7B0BE]/40 text-[0.72rem] text-[#A7B0BE] font-sans">
               NO CROSS-CAFÉ LEAK IS MATHEMATICALLY POSSIBLE.
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );
