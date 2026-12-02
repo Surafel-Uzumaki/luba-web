@@ -76,7 +76,7 @@ export function AboutPage() {
         <motion.div className="max-w-5xl" {...revealProps}>
           <SectionHeading
             as="h1"
-            kicker="Company & Divisions"
+            kicker=""
             title="An umbrella built for client ownership."
             lede="We build applications a business can run under its own name, with its own data, instead of a shared account inside someone else's product."
             icon={<FiShield className="h-4 w-4" />}
@@ -186,7 +186,7 @@ export function AboutPage() {
       <section className="w-full px-6 py-20 sm:px-10 sm:py-28 lg:px-16 border-b border-[#A7B0BE]">
         <motion.div {...revealProps}>
           <SectionHeading
-            kicker="Core Tenets"
+            kicker=""
             title="How we hold the work."
             lede="Three non-negotiable principles that define every project and software deployment we deliver."
           />

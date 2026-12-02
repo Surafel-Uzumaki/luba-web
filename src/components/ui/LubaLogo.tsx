@@ -13,9 +13,9 @@ export function LubaLogo({
   showText = true,
   size = "md",
 }: LubaLogoProps) {
-  const iconSizes = { sm: "h-7 w-7", md: "h-9 w-9", lg: "h-12 w-12" };
-  const wordmarkSizes = { sm: "text-base", md: "text-lg", lg: "text-2xl" };
-  const subSizes = { sm: "text-[0.56rem]", md: "text-[0.62rem]", lg: "text-[0.72rem]" };
+  const iconSizes = { sm: "h-8 w-8", md: "h-11 w-11", lg: "h-14 w-14" };
+  const wordmarkSizes = { sm: "text-lg", md: "text-xl", lg: "text-3xl" };
+  const subSizes = { sm: "text-[0.62rem]", md: "text-[0.70rem]", lg: "text-[0.82rem]" };
 
   const isDark = theme === "dark";
 

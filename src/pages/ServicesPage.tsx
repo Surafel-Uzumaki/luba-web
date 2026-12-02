@@ -96,10 +96,6 @@ export function ServicesPage() {
             lede="LUBA Learn educates. LUBA Software Solution builds single-tenant software. LUBA Cyber Solution conducts security assessments. LUBA Media designs and manages brand presence. Every engagement is scoped, executed, and handed over — not rented."
             icon={<FiLayers className="h-4 w-4" />}
           />
-          <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#0E2746] bg-[#0E2746] px-5 py-2 text-xs font-bold tracking-widest uppercase text-[#E8ECF2] select-none">
-            <FiClock className="h-3.5 w-3.5 shrink-0" />
-            <span>All Services Launching December 2026</span>
-          </div>
         </motion.div>
       </header>
 

@@ -6,4 +6,6 @@ export const paths = {
   projects: "/projects",
   contact: "/contact",
   register: "/register",
+  admin: "/admin",
+  adminLogin: "/admin/login",
 } as const;
