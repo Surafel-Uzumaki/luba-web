@@ -4,7 +4,7 @@ import { FiArrowRight, FiEye, FiEyeOff, FiLock } from "react-icons/fi";
 import { useAdmin } from "@/context/AdminContext";
 import { LubaLogo } from "@/components/ui/LubaLogo";
 import { paths } from "@/config/routePaths";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/classNames";
 
 export function AdminLoginPage() {
   const { login } = useAdmin();

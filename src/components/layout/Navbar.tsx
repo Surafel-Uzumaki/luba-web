@@ -12,7 +12,7 @@ import { LubaLogo } from "@/components/ui/LubaLogo";
 import { Button } from "@/components/ui/Button";
 import { paths } from "@/config/routePaths";
 import { useAdmin } from "@/context/AdminContext";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/classNames";
 
 export function Navbar() {
   const { data } = useAdmin();

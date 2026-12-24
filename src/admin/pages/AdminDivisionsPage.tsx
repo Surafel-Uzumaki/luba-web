@@ -12,8 +12,8 @@ import {
   SaveState,
   TextArea,
   TextInput,
-} from "@/admin/components/ui";
-import { useSavedFeedback } from "@/admin/components/hooks";
+} from "@/admin/components/AdminUI";
+import { useSavedFeedback } from "@/admin/components/adminHooks";
 
 type CyberStat = { value: string; label: string };
 type CyberPillar = { id: string; label: string; title: string; description: string };

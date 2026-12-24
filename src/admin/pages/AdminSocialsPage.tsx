@@ -17,8 +17,8 @@ import {
   Panel,
   SaveState,
   TextInput,
-} from "@/admin/components/ui";
-import { useSavedFeedback } from "@/admin/components/hooks";
+} from "@/admin/components/AdminUI";
+import { useSavedFeedback } from "@/admin/components/adminHooks";
 
 type Platform = SocialLink["platform"];
 

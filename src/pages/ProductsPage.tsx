@@ -12,7 +12,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths } from "@/config/routePaths";
 import { useAdmin } from "@/context/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/classNames";
 
 const revealProps = {
   initial: { opacity: 0, y: 18 },

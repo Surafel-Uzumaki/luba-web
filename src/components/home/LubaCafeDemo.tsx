@@ -9,7 +9,7 @@ import {
   FiClock,
   FiUserCheck,
 } from "react-icons/fi";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/classNames";
 
 type MenuItem = {
   id: string;

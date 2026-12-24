@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { paths } from "@/config/routePaths";
 import { useAdmin } from "@/context/AdminContext";
-import { staggerContainer, statReveal } from "@/lib/motionVariants";
+import { staggerContainer, statReveal } from "@/lib/animations";
 import { LubaCafeDemo } from "./LubaCafeDemo";
 
 export function HeroSection() {

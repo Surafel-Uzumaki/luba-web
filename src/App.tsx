@@ -1,6 +1,6 @@
 import { MotionConfig } from "framer-motion";
 import { RouterProvider } from "react-router";
-import { router } from "./router";
+import { router } from "./routes";
 import { AdminProvider } from "./context/AdminContext";
 
 export function App() {

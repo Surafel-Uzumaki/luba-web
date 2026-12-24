@@ -12,8 +12,8 @@ import {
   FiSettings,
 } from "react-icons/fi";
 import { useAdmin } from "@/context/AdminContext";
-import { AdminPage, Panel } from "@/admin/components/ui";
-import { cn } from "@/lib/cn";
+import { AdminPage, Panel } from "@/admin/components/AdminUI";
+import { cn } from "@/lib/classNames";
 
 export function AdminDashboard() {
   const { data } = useAdmin();

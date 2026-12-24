@@ -13,8 +13,8 @@ import {
   StatusPill,
   TextArea,
   TextInput
-} from "@/admin/components/ui";
-import { useSavedFeedback } from "@/admin/components/hooks";
+} from "@/admin/components/AdminUI";
+import { useSavedFeedback } from "@/admin/components/adminHooks";
 
 const EMPTY: Service = {
   id: "",

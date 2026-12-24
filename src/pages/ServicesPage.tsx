@@ -20,7 +20,7 @@ import { paths } from "@/config/routePaths";
 import { useAdmin } from "@/context/AdminContext";
 import type { Service } from "@/data/services";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { staggerContainer as container, cardReveal as cardItem } from "@/lib/motionVariants";
+import { staggerContainer as container, cardReveal as cardItem } from "@/lib/animations";
 
 const revealProps = {
   initial: { opacity: 0, y: 18 },

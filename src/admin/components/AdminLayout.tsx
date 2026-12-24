@@ -19,7 +19,7 @@ import {
 } from "react-icons/fi";
 import { useAdmin } from "@/context/AdminContext";
 import { paths } from "@/config/routePaths";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/classNames";
 
 type NavEntry = { label: string; to: string; icon: typeof FiHome };
 

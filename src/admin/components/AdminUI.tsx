@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { FiCheck, FiX } from "react-icons/fi";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/classNames";
 
 /* ── Shared admin primitives ────────────────────────────────────────────────
    Every admin page is assembled from these atoms so spacing, typography,

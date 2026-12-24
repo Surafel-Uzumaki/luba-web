@@ -9,7 +9,7 @@ import {
   Field,
   Panel,
   TextInput,
-} from "@/admin/components/ui";
+} from "@/admin/components/AdminUI";
 
 export function AdminSettingsPage() {
   const { changePassword, resetToDefaults, exportContent, importContent } = useAdmin();
