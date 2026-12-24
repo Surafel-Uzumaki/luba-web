@@ -1,107 +1,88 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FiSave, FiEye } from "react-icons/fi";
+import { FiRotateCcw, FiSave } from "react-icons/fi";
 import { useAdmin } from "@/contexts/AdminContext";
+import type { MutableHero } from "@/contexts/AdminContext";
+import {
+  AdminButton,
+  AdminPage,
+  Field,
+  Panel,
+  SaveState,
+  TextArea,
+  TextInput
+} from "@/components/admin/ui";
+import { useSavedFeedback } from "@/components/admin/hooks";
 
 export function AdminHeroPage() {
-  const { data, updateHeroStatement, updateSite } = useAdmin();
-  const [statement, setStatement] = useState<string>(data.heroStatement);
-  const [headline, setHeadline] = useState<string>("Technology that works for the people running it.");
-  const [subLede, setSubLede] = useState<string>(
-    "From virtual education and floor software to offensive security and creative media — every division of Luba Technologies Group is built to give clients ownership, not dependency."
-  );
-  const [saved, setSaved] = useState(false);
+  const { data, updateHero, updateSite } = useAdmin();
+  const [form, setForm] = useState<MutableHero>({ ...data.hero });
+  const { saved, notify } = useSavedFeedback();
+  const dirty = JSON.stringify(form) !== JSON.stringify(data.hero);
+
+  const set = <K extends keyof MutableHero>(key: K, value: MutableHero[K]) =>
+    setForm((prev) => ({ ...prev, [key]: value }));
 
   const handleSave = () => {
-    updateHeroStatement(statement);
-    updateSite({ statement });
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+    updateHero(form);
+    // The site statement is the same copy shown beneath the headline; keep the
+    // two stores in sync so the footer and about page follow the hero edit.
+    updateSite({ statement: form.statement });
+    notify();
   };
+
   return (
-    <div className="p-6 sm:p-8 max-w-3xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#0E2746]">Hero Section</h1>
-        <p className="mt-1 text-sm text-[#A7B0BE]">Edit the homepage hero headline and statement text.</p>
+    <AdminPage
+      title="Hero section"
+      description="The three text blocks rendered at the top of the homepage, in the order visitors read them."
+      actions={
+        <>
+          <SaveState saved={saved} />
+          {dirty && (
+            <AdminButton variant="secondary" onClick={() => setForm({ ...data.hero })}>
+              <FiRotateCcw className="h-4 w-4" />
+              Discard changes
+            </AdminButton>
+          )}
+          <AdminButton onClick={handleSave} disabled={!dirty}>
+            <FiSave className="h-4 w-4" />
+            Save changes
+          </AdminButton>
+        </>
+      }
+    >
+      <div className="overflow-hidden rounded-xl border border-[#0E2746] bg-[#0E2746] px-6 py-8 sm:px-10 sm:py-12">
+        <h2 className="max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+          {form.headline}
+        </h2>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A7B0BE] sm:text-base">
+          {form.statement}
+        </p>
+        <p className="mt-3 max-w-2xl text-xs leading-relaxed text-[#A7B0BE]/70 sm:text-sm">
+          {form.subLede}
+        </p>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="space-y-5"
-      >
-        {/* Live preview */}
-        <div className="rounded-2xl border-2 border-[#0E2746] bg-[#0E2746] p-6 sm:p-8 relative overflow-hidden">
-          <div className="absolute inset-0 bg-dot-matrix opacity-10 pointer-events-none" />
-          <div className="relative z-10">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#A7B0BE] mb-4">
-              <FiEye className="h-3.5 w-3.5" />
-              Live Preview
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white leading-tight">{headline}</h1>
-            <p className="mt-3 text-sm text-[#A7B0BE] leading-relaxed">{statement}</p>
-            <p className="mt-2 text-xs text-[#A7B0BE]/70 leading-relaxed">{subLede}</p>
-          </div>
-        </div>
-
-        {/* Edit fields */}
-        <div className="rounded-2xl border border-[#A7B0BE] bg-white p-6 sm:p-8 shadow-sm space-y-5">
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-2">
-              Main Headline
-            </label>
-            <input
-              type="text"
-              value={headline}
-              onChange={(e) => setHeadline(e.target.value)}
-              className="w-full rounded-xl border border-[#A7B0BE] bg-white px-4 py-3 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] focus:ring-1 focus:ring-[#0E2746]/20 transition-all"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-2">
-              Statement (Subtitle)
-            </label>
-            <textarea
+      <Panel title="Hero copy" description="Changes appear in the preview above as you type.">
+        <div className="space-y-5">
+          <Field label="Headline">
+            <TextInput value={form.headline} onChange={(e) => set("headline", e.target.value)} />
+          </Field>
+          <Field label="Statement" hint="Also updates the company statement used in the footer.">
+            <TextArea
               rows={3}
-              value={statement}
-              onChange={(e) => setStatement(e.target.value)}
-              className="w-full rounded-xl border border-[#A7B0BE] bg-white px-4 py-3 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all resize-none"
+              value={form.statement}
+              onChange={(e) => set("statement", e.target.value)}
             />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-2">
-              Sub Description
-            </label>
-            <textarea
+          </Field>
+          <Field label="Supporting paragraph">
+            <TextArea
               rows={4}
-              value={subLede}
-              onChange={(e) => setSubLede(e.target.value)}
-              className="w-full rounded-xl border border-[#A7B0BE] bg-white px-4 py-3 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all resize-none"
+              value={form.subLede}
+              onChange={(e) => set("subLede", e.target.value)}
             />
-          </div>
-
-          <div className="pt-2 flex items-center gap-3">
-            <button
-              onClick={handleSave}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0E2746] px-6 py-3 text-sm font-bold text-white hover:bg-[#0E2746]/90 hover:-translate-y-0.5 transition-all shadow-md"
-            >
-              <FiSave className="h-4 w-4" />
-              Save Changes
-            </button>
-            {saved && (
-              <motion.span
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="text-sm font-semibold text-green-600"
-              >
-                ✓ Saved
-              </motion.span>
-            )}
-          </div>
+          </Field>
         </div>
-      </motion.div>
-    </div>
+      </Panel>
+    </AdminPage>
   );
 }

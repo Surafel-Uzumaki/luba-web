@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths } from "@/config/routePaths";
-import { divisions } from "@/data/services";
+import { useAdmin } from "@/contexts/AdminContext";
 import type { Service, Division } from "@/data/services";
 import { staggerContainer as container, cardReveal as cardItem } from "@/lib/motionVariants";
 
@@ -235,6 +235,10 @@ function DivisionBlock({ division, divIdx }: { division: Division; divIdx: numbe
 }
 
 export function ServicesSection() {
+  const { data } = useAdmin();
+  const divisions = data.divisions;
+  const copy = data.copy;
+
   return (
     <section className="w-full border-t border-[#A7B0BE] bg-white/55 px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
       {/* Section heading row */}
@@ -247,8 +251,8 @@ export function ServicesSection() {
       >
         <SectionHeading
           kicker=""
-          title="Four divisions. One standard of execution."
-          lede="LUBA Learn delivers practical tech education. LUBA Software Solution builds single-tenant software. LUBA Cyber Solution conducts security assessments. LUBA Media produces brand identity and content."
+          title={copy.homeServicesTitle}
+          lede={copy.homeServicesLede}
           icon={<FiLayers className="h-4 w-4" />}
         />
         <Button to={paths.services} variant="secondary" size="lg" className="shrink-0">

@@ -11,10 +11,12 @@ import {
 import { LubaLogo } from "@/components/ui/LubaLogo";
 import { Button } from "@/components/ui/Button";
 import { paths } from "@/config/routePaths";
-import { navItems } from "@/config/site";
+import { useAdmin } from "@/contexts/AdminContext";
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
+  const { data } = useAdmin();
+  const navItems = data.nav;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();

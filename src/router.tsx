@@ -23,6 +23,8 @@ import { AdminDivisionsPage }     from "@/pages/admin/AdminDivisionsPage";
 import { AdminProjectsPage }      from "@/pages/admin/AdminProjectsPage";
 import { AdminProductsPage }      from "@/pages/admin/AdminProductsPage";
 import { AdminCoursesPage }       from "@/pages/admin/AdminCoursesPage";
+import { AdminCopyPage }          from "@/pages/admin/AdminCopyPage";
+import { AdminSocialsPage }       from "@/pages/admin/AdminSocialsPage";
 import { AdminSettingsPage }      from "@/pages/admin/AdminSettingsPage";
 
 export const router = createBrowserRouter([
@@ -66,6 +68,8 @@ export const router = createBrowserRouter([
       { path: "projects",         element: <AdminProjectsPage /> },
       { path: "products",         element: <AdminProductsPage /> },
       { path: "courses",          element: <AdminCoursesPage /> },
+      { path: "copy",             element: <AdminCopyPage /> },
+      { path: "socials",          element: <AdminSocialsPage /> },
       { path: "settings",         element: <AdminSettingsPage /> },
     ],
   },

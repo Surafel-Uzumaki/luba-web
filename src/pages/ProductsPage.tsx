@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths } from "@/config/routePaths";
-import { cafeProduct } from "@/data/products";
+import { useAdmin } from "@/contexts/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { cn } from "@/lib/cn";
 
@@ -77,6 +77,8 @@ const scopeOptions: ScopeOption[] = [
 ];
 
 export function ProductsPage() {
+  const { data } = useAdmin();
+  const cafeProduct = data.product;
   const [selectedScopes, setSelectedScopes] = useState<Record<string, boolean>>(
     scopeOptions.reduce((acc, opt) => ({ ...acc, [opt.id]: opt.defaultIncluded }), {})
   );

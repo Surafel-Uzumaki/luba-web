@@ -1,130 +1,160 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FiPlus, FiTrash2, FiSave, FiEdit2, FiCheck } from "react-icons/fi";
+import { FiChevronDown, FiChevronUp, FiPlus, FiRotateCcw, FiSave, FiTrash2 } from "react-icons/fi";
 import { useAdmin } from "@/contexts/AdminContext";
+import {
+  AdminButton,
+  AdminPage,
+  Field,
+  IconButton,
+  Panel,
+  SaveState,
+  TextArea,
+  TextInput
+} from "@/components/admin/ui";
+import { useSavedFeedback } from "@/components/admin/hooks";
 
 export function AdminCoursesPage() {
   const { data, updateDivisions } = useAdmin();
-  const learnDiv = data.divisions.find((d) => d.key === "luba-learn");
-  const [courses, setCourses] = useState<string[]>([...(learnDiv?.courses ?? [])]);
-  const [tagline, setTagline] = useState(learnDiv?.tagline ?? "");
-  const [ctaLabel, setCtaLabel] = useState(learnDiv?.ctaLabel ?? "");
-  const [newCourse, setNewCourse] = useState("");
-  const [editIdx, setEditIdx] = useState<number | null>(null);
-  const [editVal, setEditVal] = useState("");
-  const [saved, setSaved] = useState(false);
+  const learnDivision = data.divisions.find((d) => d.key === "luba-learn");
+  const stored = learnDivision?.courses ?? [];
 
-  const handleSave = () => {
-    const updated = data.divisions.map((d) =>
-      d.key === "luba-learn" ? { ...d, courses, tagline, ctaLabel } : d
+  const [tagline, setTagline] = useState(learnDivision?.tagline ?? "");
+  const [ctaLabel, setCtaLabel] = useState(learnDivision?.ctaLabel ?? "");
+  const [courses, setCourses] = useState<string[]>([...stored]);
+  const [draft, setDraft] = useState("");
+  const { saved, notify } = useSavedFeedback();
+
+  const dirty =
+    tagline !== (learnDivision?.tagline ?? "") ||
+    ctaLabel !== (learnDivision?.ctaLabel ?? "") ||
+    JSON.stringify(courses) !== JSON.stringify(stored);
+
+  const move = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= courses.length) return;
+    const next = [...courses];
+    [next[index], next[target]] = [next[target], next[index]];
+    setCourses(next);
+  };
+
+  const save = () => {
+    const next = data.divisions.map((d) =>
+      d.key === "luba-learn" ? { ...d, tagline, ctaLabel, courses } : d,
     );
-    updateDivisions(updated);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+    updateDivisions(next);
+    notify();
   };
 
-  const addCourse = () => {
-    if (!newCourse.trim()) return;
-    setCourses([...courses, newCourse.trim()]);
-    setNewCourse("");
+  const reset = () => {
+    setTagline(learnDivision?.tagline ?? "");
+    setCtaLabel(learnDivision?.ctaLabel ?? "");
+    setCourses([...stored]);
   };
 
-  const delCourse = (i: number) => setCourses(courses.filter((_, ci) => ci !== i));
-
-  const startEdit = (i: number) => { setEditIdx(i); setEditVal(courses[i]); };
-  const saveEdit  = () => {
-    if (editIdx === null) return;
-    setCourses(courses.map((c, i) => (i === editIdx ? editVal : c)));
-    setEditIdx(null);
+  const addDraft = () => {
+    const value = draft.trim();
+    if (!value) return;
+    setCourses((prev) => [...prev, value]);
+    setDraft("");
   };
 
   return (
-    <div className="p-6 sm:p-8 max-w-3xl mx-auto">
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="text-2xl font-bold text-[#0E2746]">LUBA Learn</h1>
-          <p className="mt-1 text-sm text-[#A7B0BE]">Manage course tracks and registration settings</p>
+    <AdminPage
+      title="LUBA Learn"
+      description="Course tracks listed on the registration page, together with the division tagline and call-to-action label."
+      actions={
+        <>
+          <SaveState saved={saved} />
+          {dirty && (
+            <AdminButton variant="secondary" onClick={reset}>
+              <FiRotateCcw className="h-4 w-4" />
+              Discard changes
+            </AdminButton>
+          )}
+          <AdminButton onClick={save} disabled={!dirty}>
+            <FiSave className="h-4 w-4" />
+            Save changes
+          </AdminButton>
+        </>
+      }
+    >
+      <Panel title="Division settings">
+        <div className="space-y-5">
+          <Field label="Tagline">
+            <TextArea rows={3} value={tagline} onChange={(e) => setTagline(e.target.value)} />
+          </Field>
+          <Field label="Call-to-action label">
+            <TextInput value={ctaLabel} onChange={(e) => setCtaLabel(e.target.value)} />
+          </Field>
         </div>
-        <div className="flex items-center gap-3">
-          {saved && <span className="text-sm font-semibold text-green-600">✓ Saved</span>}
-          <button onClick={handleSave} className="inline-flex items-center gap-2 rounded-xl bg-[#0E2746] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0E2746]/90 transition-all shadow-md">
-            <FiSave className="h-4 w-4" />Save All
-          </button>
-        </div>
-      </div>
+      </Panel>
 
-      <div className="space-y-6">
-        {/* Division settings */}
-        <div className="rounded-2xl border border-[#A7B0BE] bg-white p-6 shadow-sm space-y-4">
-          <h2 className="font-bold text-[#0E2746]">Division Settings</h2>
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-1.5">Tagline</label>
-            <textarea rows={2} value={tagline} onChange={(e) => setTagline(e.target.value)}
-              className="w-full rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all resize-none" />
-          </div>
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-1.5">CTA Button Label</label>
-            <input type="text" value={ctaLabel} onChange={(e) => setCtaLabel(e.target.value)}
-              className="w-full rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all" />
-          </div>
-        </div>
-
-        {/* Course tracks */}
-        <div className="rounded-2xl border border-[#A7B0BE] bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-5">
-            <div>
-              <h2 className="font-bold text-[#0E2746]">Course Tracks</h2>
-              <p className="text-xs text-[#A7B0BE] mt-0.5">{courses.length} tracks</p>
-            </div>
-          </div>
-
-          {/* Add new */}
-          <div className="flex gap-2 mb-5">
-            <input
-              type="text"
-              value={newCourse}
-              onChange={(e) => setNewCourse(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && addCourse()}
-              placeholder="Add a new course track..."
-              className="flex-1 rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all"
-            />
-            <button onClick={addCourse} disabled={!newCourse.trim()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0E2746] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0E2746]/90 disabled:opacity-50 transition-all">
-              <FiPlus className="h-4 w-4" />Add
-            </button>
-          </div>
-
-          {/* Courses list */}
-          <div className="space-y-2">
-            {courses.map((course, i) => (
-              <motion.div key={`${course}-${i}`} layout
-                className="flex items-center gap-2 rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5">
-                <span className="text-xs font-black text-[#0E2746]/20 w-6 shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                {editIdx === i ? (
-                  <>
-                    <input autoFocus type="text" value={editVal} onChange={(e) => setEditVal(e.target.value)}
-                      onKeyDown={(e) => e.key === "Enter" && saveEdit()}
-                      className="flex-1 bg-white rounded-lg border border-[#0E2746] px-3 py-1.5 text-sm text-[#0E2746] focus:outline-none" />
-                    <button onClick={saveEdit} className="p-1.5 rounded-lg bg-[#0E2746] text-white hover:bg-[#0E2746]/90 transition-colors">
-                      <FiCheck className="h-3.5 w-3.5" />
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <span className="flex-1 text-sm font-semibold text-[#0E2746]">{course}</span>
-                    <button onClick={() => startEdit(i)} className="p-1.5 rounded-lg hover:bg-white text-[#A7B0BE] hover:text-[#0E2746] transition-colors">
-                      <FiEdit2 className="h-3.5 w-3.5" />
-                    </button>
-                    <button onClick={() => delCourse(i)} className="p-1.5 rounded-lg hover:bg-red-50 text-[#A7B0BE] hover:text-red-500 transition-colors">
-                      <FiTrash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </>
-                )}
-              </motion.div>
+      <Panel
+        title="Course tracks"
+        description={`${courses.length} tracks. Each track becomes a card on the registration page.`}
+      >
+        <div className="space-y-4">
+          <ul className="space-y-2">
+            {courses.map((course, index) => (
+              <li key={index} className="flex items-center gap-2">
+                <span className="w-7 shrink-0 text-right text-xs font-semibold tabular-nums text-[#0E2746]/35">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <TextInput
+                  value={course}
+                  onChange={(e) =>
+                    setCourses((prev) => prev.map((c, i) => (i === index ? e.target.value : c)))
+                  }
+                />
+                <IconButton
+                  label="Move track up"
+                  onClick={() => move(index, -1)}
+                >
+                  <FiChevronUp className="h-4 w-4" />
+                </IconButton>
+                <IconButton
+                  label="Move track down"
+                  onClick={() => move(index, 1)}
+                >
+                  <FiChevronDown className="h-4 w-4" />
+                </IconButton>
+                <IconButton
+                  label="Remove course"
+                  tone="danger"
+                  onClick={() => setCourses((prev) => prev.filter((_, i) => i !== index))}
+                >
+                  <FiTrash2 className="h-4 w-4" />
+                </IconButton>
+              </li>
             ))}
+            {courses.length === 0 && (
+              <li className="rounded-lg border border-dashed border-[#A7B0BE]/60 px-4 py-3 text-xs text-[#0E2746]/45">
+                No course tracks. Add one below.
+              </li>
+            )}
+          </ul>
+
+          <div className="flex items-end gap-2">
+            <Field label="New course track" className="min-w-0 flex-1">
+              <TextInput
+                value={draft}
+                placeholder="e.g. Data Analysis with SQL"
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addDraft();
+                  }
+                }}
+              />
+            </Field>
+            <AdminButton variant="secondary" onClick={addDraft} disabled={!draft.trim()}>
+              <FiPlus className="h-4 w-4" />
+              Add
+            </AdminButton>
           </div>
         </div>
-      </div>
-    </div>
+      </Panel>
+    </AdminPage>
   );
 }

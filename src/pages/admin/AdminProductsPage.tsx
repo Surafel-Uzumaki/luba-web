@@ -1,166 +1,233 @@
 import { useState } from "react";
-import { FiSave, FiPlus, FiTrash2, FiEdit2, FiX } from "react-icons/fi";
+import { FiEye, FiEyeOff, FiPlus, FiRotateCcw, FiSave, FiTrash2 } from "react-icons/fi";
 import { useAdmin } from "@/contexts/AdminContext";
 import type { MutableProduct } from "@/contexts/AdminContext";
-
-type Capability = { title: string; text: string };
+import {
+  AdminButton,
+  AdminPage,
+  Field,
+  IconButton,
+  Panel,
+  SaveState,
+  TextArea,
+  TextInput
+} from "@/components/admin/ui";
+import { useSavedFeedback } from "@/components/admin/hooks";
 
 export function AdminProductsPage() {
   const { data, updateProduct } = useAdmin();
-  const [product, setProduct] = useState<MutableProduct>({ ...data.product });
-  const [caps, setCaps] = useState<Capability[]>([...data.product.capabilities]);
-  const [facts, setFacts] = useState<string[]>([...data.product.facts]);
-  const [delivery, setDelivery] = useState<string[]>([...data.product.delivery]);
-  const [saved, setSaved] = useState(false);
-  const [editingCap, setEditingCap] = useState<number | null>(null);
-  const [capForm, setCapForm] = useState<Capability>({ title: "", text: "" });
+  const [form, setForm] = useState<MutableProduct>({
+    ...data.product,
+    facts: [...data.product.facts],
+    delivery: [...data.product.delivery],
+    capabilities: data.product.capabilities.map((c) => ({ ...c })),
+  });
+  const { saved, notify } = useSavedFeedback();
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const dirty = JSON.stringify(form) !== JSON.stringify(data.product);
 
-  const handleSave = () => {
-    const updated: MutableProduct = { ...product, capabilities: caps, facts, delivery };
-    updateProduct(updated);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
-  };
+  const set = <K extends keyof MutableProduct>(key: K, value: MutableProduct[K]) =>
+    setForm((prev) => ({ ...prev, [key]: value }));
 
-  const startEditCap = (i: number) => { setCapForm({ ...caps[i] }); setEditingCap(i); };
-  const saveCap = () => {
-    if (editingCap === null) return;
-    const updated = caps.map((c, i) => (i === editingCap ? capForm : c));
-    setCaps(updated);
-    setEditingCap(null);
-  };
-  const addCap = () => setCaps([...caps, { title: "New Capability", text: "Description here." }]);
-  const delCap = (i: number) => setCaps(caps.filter((_, ci) => ci !== i));
+  const setListItem = (
+    key: "facts" | "delivery",
+    index: number,
+    value: string,
+  ) => setForm((prev) => ({ ...prev, [key]: prev[key].map((v, i) => (i === index ? value : v)) }));
+
+  const addListItem = (key: "facts" | "delivery") =>
+    setForm((prev) => ({ ...prev, [key]: [...prev[key], ""] }));
+
+  const removeListItem = (key: "facts" | "delivery", index: number) =>
+    setForm((prev) => ({ ...prev, [key]: prev[key].filter((_, i) => i !== index) }));
+
+  const setCapability = (index: number, patch: Partial<{ title: string; text: string }>) =>
+    setForm((prev) => ({
+      ...prev,
+      capabilities: prev.capabilities.map((c, i) => (i === index ? { ...c, ...patch } : c)),
+    }));
 
   return (
-    <div className="p-6 sm:p-8 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="text-2xl font-bold text-[#0E2746]">Products</h1>
-          <p className="mt-1 text-sm text-[#A7B0BE]">Edit Luba Café product details</p>
+    <AdminPage
+      title="Products"
+      description="Copy for the flagship product page: overview, architectural commitments, delivery scope, and capabilities."
+      actions={
+        <>
+          <SaveState saved={saved} />
+          {dirty && (
+            <AdminButton variant="secondary" onClick={() => setForm({ ...data.product })}>
+              <FiRotateCcw className="h-4 w-4" />
+              Discard changes
+            </AdminButton>
+          )}
+          <AdminButton
+            onClick={() => {
+              updateProduct(form);
+              notify();
+            }}
+            disabled={!dirty}
+          >
+            <FiSave className="h-4 w-4" />
+            Save changes
+          </AdminButton>
+        </>
+      }
+    >
+      <Panel title="Overview" description="Shown in the product page heading and homepage section.">
+        <div className="space-y-5">
+          <Field label="Product name">
+            <TextInput value={form.name} onChange={(e) => set("name", e.target.value)} />
+          </Field>
+          <Field label="Summary">
+            <TextArea rows={2} value={form.summary} onChange={(e) => set("summary", e.target.value)} />
+          </Field>
+          <Field label="Lead paragraph">
+            <TextArea rows={4} value={form.lede} onChange={(e) => set("lede", e.target.value)} />
+          </Field>
         </div>
-        <div className="flex items-center gap-3">
-          {saved && <span className="text-sm font-semibold text-green-600">✓ Saved</span>}
-          <button onClick={handleSave} className="inline-flex items-center gap-2 rounded-xl bg-[#0E2746] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0E2746]/90 transition-all shadow-md">
-            <FiSave className="h-4 w-4" />Save All
-          </button>
-        </div>
-      </div>
+      </Panel>
 
-      <div className="space-y-6">
-        {/* Core info */}
-        <div className="rounded-2xl border border-[#A7B0BE] bg-white p-6 shadow-sm space-y-4">
-          <h2 className="font-bold text-[#0E2746]">Core Info</h2>
-          {(["name", "summary", "lede"] as const).map((key) => (
-            <div key={key}>
-              <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-1.5">{key}</label>
-              {key === "lede" ? (
-                <textarea rows={3} value={product[key]} onChange={(e) => setProduct({ ...product, [key]: e.target.value })}
-                  className="w-full rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all resize-none" />
-              ) : (
-                <input type="text" value={product[key]} onChange={(e) => setProduct({ ...product, [key]: e.target.value })}
-                  className="w-full rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all" />
-              )}
+      <ListEditor
+        title="Architectural commitments"
+        description="Short factual lines listed beneath the product lead paragraph."
+        items={form.facts}
+        placeholder="e.g. Each café has its own database."
+        onChange={(i, v) => setListItem("facts", i, v)}
+        onAdd={() => addListItem("facts")}
+        onRemove={(i) => removeListItem("facts", i)}
+      />
+
+      <ListEditor
+        title="Delivery scope"
+        description="What a client deployment includes, listed on the product page."
+        items={form.delivery}
+        placeholder="e.g. A separate build for that café."
+        onChange={(i, v) => setListItem("delivery", i, v)}
+        onAdd={() => addListItem("delivery")}
+        onRemove={(i) => removeListItem("delivery", i)}
+      />
+
+      <Panel
+        title="Capabilities"
+        description={`${form.capabilities.length} capability cards.`}
+        action={
+          <AdminButton
+            variant="secondary"
+            onClick={() => setForm((prev) => ({
+              ...prev,
+              capabilities: [...prev.capabilities, { title: "", text: "" }],
+            }))}
+          >
+            <FiPlus className="h-4 w-4" />
+            Add capability
+          </AdminButton>
+        }
+      >
+        <div className="space-y-5">
+          {form.capabilities.map((capability, index) => (
+            <div
+              key={index}
+              className="space-y-4 rounded-lg border border-[#A7B0BE]/40 bg-[#F7F9FC] p-4"
+            >
+              <div className="flex items-start gap-3">
+                <Field label="Title" className="min-w-0 flex-1">
+                  <TextInput
+                    value={capability.title}
+                    placeholder="e.g. Reporting"
+                    onChange={(e) => setCapability(index, { title: e.target.value })}
+                  />
+                </Field>
+                <IconButton
+                  label="Remove capability"
+                  tone="danger"
+                  className="mt-6"
+                  onClick={() =>
+                    setForm((prev) => ({
+                      ...prev,
+                      capabilities: prev.capabilities.filter((_, i) => i !== index),
+                    }))
+                  }
+                >
+                  <FiTrash2 className="h-4 w-4" />
+                </IconButton>
+              </div>
+              <Field label="Description">
+                <TextArea
+                  rows={2}
+                  value={capability.text}
+                  onChange={(e) => setCapability(index, { text: e.target.value })}
+                />
+              </Field>
             </div>
           ))}
         </div>
+      </Panel>
 
-        {/* Facts */}
-        <div className="rounded-2xl border border-[#A7B0BE] bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-[#0E2746]">Architectural Facts</h2>
-            <button onClick={() => setFacts([...facts, "New fact."])}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#A7B0BE] px-3 py-1.5 text-xs font-semibold text-[#0E2746] hover:bg-[#f4f6f9] transition-all">
-              <FiPlus className="h-3.5 w-3.5" />Add
-            </button>
-          </div>
-          <div className="space-y-2">
-            {facts.map((f, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <input type="text" value={f} onChange={(e) => setFacts(facts.map((x, xi) => xi === i ? e.target.value : x))}
-                  className="flex-1 rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all" />
-                <button onClick={() => setFacts(facts.filter((_, fi) => fi !== i))}
-                  className="p-2 rounded-lg hover:bg-red-50 text-[#A7B0BE] hover:text-red-500 transition-colors">
-                  <FiTrash2 className="h-4 w-4" />
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
+      <button
+        type="button"
+        onClick={() => setPreviewOpen((v) => !v)}
+        className="inline-flex items-center gap-2 text-xs font-semibold text-[#0E2746]/60 transition-colors hover:text-[#0E2746]"
+      >
+        {previewOpen ? <FiEyeOff className="h-4 w-4" /> : <FiEye className="h-4 w-4" />}
+        {previewOpen ? "Hide raw content" : "Show raw content"}
+      </button>
 
-        {/* Delivery */}
-        <div className="rounded-2xl border border-[#A7B0BE] bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-[#0E2746]">Delivery Items</h2>
-            <button onClick={() => setDelivery([...delivery, "New delivery item"])}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#A7B0BE] px-3 py-1.5 text-xs font-semibold text-[#0E2746] hover:bg-[#f4f6f9] transition-all">
-              <FiPlus className="h-3.5 w-3.5" />Add
-            </button>
-          </div>
-          <div className="space-y-2">
-            {delivery.map((d, i) => (
-              <div key={i} className="flex items-center gap-2">
-                <input type="text" value={d} onChange={(e) => setDelivery(delivery.map((x, xi) => xi === i ? e.target.value : x))}
-                  className="flex-1 rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all" />
-                <button onClick={() => setDelivery(delivery.filter((_, di) => di !== i))}
-                  className="p-2 rounded-lg hover:bg-red-50 text-[#A7B0BE] hover:text-red-500 transition-colors">
-                  <FiTrash2 className="h-4 w-4" />
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
+      {previewOpen && (
+        <pre className="overflow-x-auto rounded-xl border border-[#A7B0BE]/50 bg-white p-4 text-xs leading-relaxed text-[#0E2746]/70">
+          {JSON.stringify(form, null, 2)}
+        </pre>
+      )}
+    </AdminPage>
+  );
+}
 
-        {/* Capabilities */}
-        <div className="rounded-2xl border border-[#A7B0BE] bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-bold text-[#0E2746]">Capabilities</h2>
-            <button onClick={addCap}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#A7B0BE] px-3 py-1.5 text-xs font-semibold text-[#0E2746] hover:bg-[#f4f6f9] transition-all">
-              <FiPlus className="h-3.5 w-3.5" />Add
-            </button>
-          </div>
-          <div className="space-y-3">
-            {caps.map((cap, i) => (
-              <div key={i} className="rounded-xl border border-[#A7B0BE] overflow-hidden">
-                {editingCap === i ? (
-                  <div className="p-4 space-y-3">
-                    <input type="text" value={capForm.title} onChange={(e) => setCapForm({ ...capForm, title: e.target.value })}
-                      placeholder="Title"
-                      className="w-full rounded-lg border border-[#A7B0BE] bg-[#f4f6f9] px-3 py-2 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all" />
-                    <textarea rows={2} value={capForm.text} onChange={(e) => setCapForm({ ...capForm, text: e.target.value })}
-                      placeholder="Description"
-                      className="w-full rounded-lg border border-[#A7B0BE] bg-[#f4f6f9] px-3 py-2 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all resize-none" />
-                    <div className="flex gap-2">
-                      <button onClick={saveCap} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0E2746] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#0E2746]/90 transition-all">
-                        <FiSave className="h-3.5 w-3.5" />Save
-                      </button>
-                      <button onClick={() => setEditingCap(null)} className="inline-flex items-center gap-1.5 rounded-lg border border-[#A7B0BE] px-3.5 py-2 text-xs font-semibold text-[#0E2746] hover:bg-[#f4f6f9] transition-all">
-                        <FiX className="h-3.5 w-3.5" />Cancel
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="p-4 flex items-start justify-between gap-3">
-                    <div>
-                      <div className="font-semibold text-sm text-[#0E2746]">{cap.title}</div>
-                      <div className="text-xs text-[#0E2746]/65 mt-0.5">{cap.text}</div>
-                    </div>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <button onClick={() => startEditCap(i)} className="p-1.5 rounded-lg hover:bg-[#f4f6f9] text-[#A7B0BE] hover:text-[#0E2746] transition-colors">
-                        <FiEdit2 className="h-3.5 w-3.5" />
-                      </button>
-                      <button onClick={() => delCap(i)} className="p-1.5 rounded-lg hover:bg-red-50 text-[#A7B0BE] hover:text-red-500 transition-colors">
-                        <FiTrash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+function ListEditor({
+  title,
+  description,
+  items,
+  placeholder,
+  onChange,
+  onAdd,
+  onRemove,
+}: {
+  title: string;
+  description: string;
+  items: string[];
+  placeholder: string;
+  onChange: (index: number, value: string) => void;
+  onAdd: () => void;
+  onRemove: (index: number) => void;
+}) {
+  return (
+    <Panel
+      title={title}
+      description={description}
+      action={
+        <AdminButton variant="secondary" onClick={onAdd}>
+          <FiPlus className="h-4 w-4" />
+          Add line
+        </AdminButton>
+      }
+    >
+      <ul className="space-y-2">
+        {items.map((item, index) => (
+          <li key={index} className="flex items-center gap-2">
+            <TextInput
+              value={item}
+              placeholder={placeholder}
+              onChange={(e) => onChange(index, e.target.value)}
+            />
+            <IconButton label="Remove line" tone="danger" onClick={() => onRemove(index)}>
+              <FiTrash2 className="h-4 w-4" />
+            </IconButton>
+          </li>
+        ))}
+        {items.length === 0 && (
+          <li className="rounded-lg border border-dashed border-[#A7B0BE]/60 px-4 py-3 text-xs text-[#0E2746]/45">
+            No entries yet. Use “Add line” to create one.
+          </li>
+        )}
+      </ul>
+    </Panel>
   );
 }

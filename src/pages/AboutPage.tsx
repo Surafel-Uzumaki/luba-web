@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths } from "@/config/routePaths";
-import { site } from "@/config/site";
+import { useAdmin } from "@/contexts/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 import { staggerContainer as container, cardReveal as cardItem } from "@/lib/motionVariants";
@@ -64,6 +64,9 @@ const technicalStandards = [
 ];
 
 export function AboutPage() {
+  const { data } = useAdmin();
+  const site = data.site;
+  const copy = data.copy;
   usePageMeta(
     "About — Luba Technologies Group",
     "Luba Technologies Group unites LUBA Learn, LUBA Software Solution, LUBA Cyber Solution, and LUBA Media under one standard of deterministic, secure, client-owned execution.",
@@ -91,11 +94,11 @@ export function AboutPage() {
             The Luba Approach
           </span>
           <h2 className="mt-3 font-sans text-4xl sm:text-5xl font-semibold text-[#0E2746]">
-            Why we build standalone systems
+            {copy.aboutTitle}
           </h2>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-[#0E2746]/80 font-normal">
             <p>
-              Luba Technologies Group is structured around four divisions: LUBA Learn, LUBA Software Solution, LUBA Cyber Solution, and LUBA Media. Each operates independently but is held to the same standard — deterministic output, no shared infrastructure, and work that is handed to the client rather than rented from a platform.
+              {copy.aboutIntro}
             </p>
             <p>
               LUBA Learn delivers practical, virtual courses for youth, students, and professionals who want real skills in Cybersecurity, Full-Stack Development, Graphic Design, Video Editing, Digital Marketing, and more. LUBA Software Solution engineers secure, single-tenant floor ordering software that clients own outright. LUBA Cyber Solution conducts professional penetration testing and security assessments with structured findings reports. LUBA Media produces brand identity, design systems, video content, and social media management.
@@ -246,8 +249,8 @@ export function AboutPage() {
         <motion.div className="max-w-4xl" {...revealProps}>
           <SectionHeading
             kicker="Group Standards"
-            title="Standards that apply across all divisions."
-            lede="From education delivery to penetration testing, software deployments, and media production — all four divisions of Luba Technologies Group operate under the same non-negotiable standards."
+            title={copy.standardsTitle}
+            lede={copy.standardsLede}
           />
         </motion.div>
 

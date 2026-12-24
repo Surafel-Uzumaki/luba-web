@@ -1,101 +1,292 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FiSave, FiEdit2, FiX } from "react-icons/fi";
+import { FiEdit2, FiPlus, FiSave, FiTrash2, FiX } from "react-icons/fi";
 import { useAdmin } from "@/contexts/AdminContext";
 import type { Division } from "@/data/services";
+import {
+  AdminButton,
+  AdminPage,
+  Badge,
+  Field,
+  IconButton,
+  Panel,
+  SaveState,
+  TextArea,
+  TextInput,
+} from "@/components/admin/ui";
+import { useSavedFeedback } from "@/components/admin/hooks";
+
+type CyberStat = { value: string; label: string };
+type CyberPillar = { id: string; label: string; title: string; description: string };
+
+type DivisionDraft = Pick<Division, "name" | "tagline" | "ctaLabel"> & {
+  cyberStats?: CyberStat[];
+  cyberPillars?: CyberPillar[];
+};
+
+function draftOf(division: Division): DivisionDraft {
+  return {
+    name: division.name,
+    tagline: division.tagline,
+    ctaLabel: division.ctaLabel,
+    ...(division.cyberStats ? { cyberStats: division.cyberStats.map((s) => ({ ...s })) } : {}),
+    ...(division.cyberPillars
+      ? { cyberPillars: division.cyberPillars.map((p) => ({ ...p })) }
+      : {}),
+  };
+}
 
 export function AdminDivisionsPage() {
   const { data, updateDivisions } = useAdmin();
-  const [divisions, setDivisions] = useState<Division[]>([...data.divisions]);
-  const [editing, setEditing] = useState<string | null>(null);
-  const [form, setForm] = useState<Partial<Division>>({});
-  const [saved, setSaved] = useState(false);
+  const [editingKey, setEditingKey] = useState<string | null>(null);
+  const [form, setForm] = useState<DivisionDraft>({ name: "", tagline: "", ctaLabel: "" });
+  const { saved, notify } = useSavedFeedback();
 
-  const startEdit = (d: Division) => {
-    setForm({ name: d.name, tagline: d.tagline, ctaLabel: d.ctaLabel });
-    setEditing(d.key);
+  const startEdit = (division: Division) => {
+    setForm(draftOf(division));
+    setEditingKey(division.key);
   };
 
-  const saveEdit = (key: string) => {
-    const updated = divisions.map((d) => d.key === key ? { ...d, ...form } : d);
-    setDivisions(updated);
-    updateDivisions(updated);
-    setEditing(null);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
-  };
-
-  const divisionColors: Record<string, string> = {
-    "luba-learn":    "border-blue-200 bg-blue-50",
-    "luba-software": "border-green-200 bg-green-50",
-    "luba-cyber":    "border-red-200 bg-red-50",
-    "luba-media":    "border-purple-200 bg-purple-50",
+  const save = () => {
+    const next = data.divisions.map((d) => (d.key === editingKey ? { ...d, ...form } : d));
+    updateDivisions(next);
+    setEditingKey(null);
+    notify();
   };
 
   return (
-    <div className="p-6 sm:p-8 max-w-4xl mx-auto">
-      <div className="flex items-center justify-between mb-8">
-        <div>
-          <h1 className="text-2xl font-bold text-[#0E2746]">Divisions</h1>
-          <p className="mt-1 text-sm text-[#A7B0BE]">Edit division names, taglines, and CTA labels</p>
-        </div>
-        {saved && <span className="text-sm font-semibold text-green-600">✓ Saved</span>}
-      </div>
-
-      <div className="space-y-5">
-        {divisions.map((div) => (
-          <motion.div
-            key={div.key}
-            layout
-            className={`rounded-2xl border-2 ${divisionColors[div.key] ?? "border-[#A7B0BE] bg-white"} overflow-hidden`}
+    <AdminPage
+      title="Divisions"
+      description="Division blocks on the homepage and services page, plus the LUBA Cyber stats and pillar cards."
+      actions={<SaveState saved={saved} />}
+    >
+      {data.divisions.map((division) =>
+        editingKey === division.key ? (
+          <DivisionEditor
+            key={division.key}
+            divisionKey={division.key}
+            form={form}
+            setForm={setForm}
+            onSave={save}
+            onCancel={() => setEditingKey(null)}
+          />
+        ) : (
+          <Panel
+            key={division.key}
+            title={division.name}
+            description={division.key}
+            action={
+              <AdminButton variant="secondary" onClick={() => startEdit(division)}>
+                <FiEdit2 className="h-4 w-4" />
+                Edit
+              </AdminButton>
+            }
           >
-            {editing === div.key ? (
-              <div className="p-6 bg-white space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#0E2746]/50">{div.key}</span>
-                  <button onClick={() => setEditing(null)} className="p-1.5 rounded-lg hover:bg-[#f4f6f9] text-[#A7B0BE] hover:text-[#0E2746]">
-                    <FiX className="h-4 w-4" />
-                  </button>
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-1.5">Division Name</label>
-                  <input type="text" value={form.name ?? ""} onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all" />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-1.5">Tagline</label>
-                  <textarea rows={2} value={form.tagline ?? ""} onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-                    className="w-full rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all resize-none" />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-1.5">CTA Button Label</label>
-                  <input type="text" value={form.ctaLabel ?? ""} onChange={(e) => setForm({ ...form, ctaLabel: e.target.value })}
-                    className="w-full rounded-xl border border-[#A7B0BE] bg-[#f4f6f9] px-4 py-2.5 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all" />
-                </div>
-                <button onClick={() => saveEdit(div.key)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0E2746] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0E2746]/90 transition-all shadow-md">
-                  <FiSave className="h-4 w-4" />Save Changes
-                </button>
-              </div>
-            ) : (
-              <div className="p-6 flex items-start justify-between gap-4">
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-widest text-[#0E2746]/50 mb-1">{div.key}</div>
-                  <h3 className="text-lg font-bold text-[#0E2746]">{div.name}</h3>
-                  <p className="mt-2 text-sm text-[#0E2746]/65 leading-relaxed max-w-lg">{div.tagline}</p>
-                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#A7B0BE] bg-white/80 px-3 py-1 text-xs font-semibold text-[#0E2746]">
-                    CTA: {div.ctaLabel}
+            <p className="text-sm leading-relaxed text-[#0E2746]/70">{division.tagline}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <Badge>CTA: {division.ctaLabel}</Badge>
+              <Badge>{division.services.length} services</Badge>
+              {division.courses && <Badge tone="live">{division.courses.length} courses</Badge>}
+              {division.cyberStats && <Badge tone="live">{division.cyberStats.length} stats</Badge>}
+              {division.cyberPillars && (
+                <Badge tone="live">{division.cyberPillars.length} pillars</Badge>
+              )}
+            </div>
+          </Panel>
+        ),
+      )}
+    </AdminPage>
+  );
+}
+
+function DivisionEditor({
+  divisionKey,
+  form,
+  setForm,
+  onSave,
+  onCancel,
+}: {
+  divisionKey: string;
+  form: DivisionDraft;
+  setForm: (f: DivisionDraft) => void;
+  onSave: () => void;
+  onCancel: () => void;
+}) {
+  const isCyber = divisionKey === "luba-cyber";
+
+  const setStat = (index: number, patch: Partial<CyberStat>) =>
+    setForm({
+      ...form,
+      cyberStats: (form.cyberStats ?? []).map((s, i) => (i === index ? { ...s, ...patch } : s)),
+    });
+
+  const setPillar = (index: number, patch: Partial<CyberPillar>) =>
+    setForm({
+      ...form,
+      cyberPillars: (form.cyberPillars ?? []).map((p, i) => (i === index ? { ...p, ...patch } : p)),
+    });
+
+  return (
+    <Panel title={`Edit ${form.name || divisionKey}`} description={`Key: ${divisionKey}`}>
+      <div className="space-y-6">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Division name">
+            <TextInput
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
+            />
+          </Field>
+          <Field label="Call-to-action label">
+            <TextInput
+              value={form.ctaLabel}
+              onChange={(e) => setForm({ ...form, ctaLabel: e.target.value })}
+            />
+          </Field>
+        </div>
+        <Field label="Tagline">
+          <TextArea
+            rows={3}
+            value={form.tagline}
+            onChange={(e) => setForm({ ...form, tagline: e.target.value })}
+          />
+        </Field>
+
+        {isCyber && (
+          <>
+            <div className="border-t border-[#A7B0BE]/30 pt-6">
+              <h3 className="mb-4 text-sm font-semibold tracking-tight text-[#0E2746]">
+                Security stats
+              </h3>
+              <ul className="space-y-3">
+                {(form.cyberStats ?? []).map((stat, index) => (
+                  <li key={index} className="flex items-end gap-2">
+                    <Field label="Value" className="w-28">
+                      <TextInput
+                        value={stat.value}
+                        onChange={(e) => setStat(index, { value: e.target.value })}
+                      />
+                    </Field>
+                    <Field label="Label" className="min-w-0 flex-1">
+                      <TextInput
+                        value={stat.label}
+                        onChange={(e) => setStat(index, { label: e.target.value })}
+                      />
+                    </Field>
+                    <IconButton
+                      label="Remove stat"
+                      tone="danger"
+                      className="mb-1"
+                      onClick={() =>
+                        setForm({
+                          ...form,
+                          cyberStats: (form.cyberStats ?? []).filter((_, i) => i !== index),
+                        })
+                      }
+                    >
+                      <FiTrash2 className="h-4 w-4" />
+                    </IconButton>
+                  </li>
+                ))}
+              </ul>
+              <AdminButton
+                variant="secondary"
+                className="mt-3"
+                onClick={() =>
+                  setForm({
+                    ...form,
+                    cyberStats: [...(form.cyberStats ?? []), { value: "", label: "" }],
+                  })
+                }
+              >
+                <FiPlus className="h-4 w-4" />
+                Add stat
+              </AdminButton>
+            </div>
+
+            <div className="border-t border-[#A7B0BE]/30 pt-6">
+              <h3 className="mb-4 text-sm font-semibold tracking-tight text-[#0E2746]">
+                Pillar cards
+              </h3>
+              <div className="space-y-4">
+                {(form.cyberPillars ?? []).map((pillar, index) => (
+                  <div
+                    key={pillar.id || index}
+                    className="space-y-4 rounded-lg border border-[#A7B0BE]/40 bg-[#F7F9FC] p-4"
+                  >
+                    <div className="grid gap-4 sm:grid-cols-[8rem_1fr]">
+                      <Field label="Eyebrow">
+                        <TextInput
+                          value={pillar.label}
+                          placeholder="ASSESS"
+                          onChange={(e) => setPillar(index, { label: e.target.value })}
+                        />
+                      </Field>
+                      <Field label="Title">
+                        <TextInput
+                          value={pillar.title}
+                          onChange={(e) => setPillar(index, { title: e.target.value })}
+                        />
+                      </Field>
+                    </div>
+                    <Field label="Description">
+                      <TextArea
+                        rows={3}
+                        value={pillar.description}
+                        onChange={(e) => setPillar(index, { description: e.target.value })}
+                      />
+                    </Field>
+                    <div className="flex justify-end">
+                      <IconButton
+                        label="Remove pillar"
+                        tone="danger"
+                        onClick={() =>
+                          setForm({
+                            ...form,
+                            cyberPillars: (form.cyberPillars ?? []).filter((_, i) => i !== index),
+                          })
+                        }
+                      >
+                        <FiTrash2 className="h-4 w-4" />
+                      </IconButton>
+                    </div>
                   </div>
-                </div>
-                <button onClick={() => startEdit(div)}
-                  className="shrink-0 p-2.5 rounded-xl hover:bg-white/80 text-[#A7B0BE] hover:text-[#0E2746] transition-colors border border-transparent hover:border-[#A7B0BE]">
-                  <FiEdit2 className="h-4 w-4" />
-                </button>
+                ))}
               </div>
-            )}
-          </motion.div>
-        ))}
+              <AdminButton
+                variant="secondary"
+                className="mt-3"
+                onClick={() =>
+                  setForm({
+                    ...form,
+                    cyberPillars: [
+                      ...(form.cyberPillars ?? []),
+                      {
+                        id: `pillar-${Date.now()}`,
+                        label: "",
+                        title: "",
+                        description: "",
+                      },
+                    ],
+                  })
+                }
+              >
+                <FiPlus className="h-4 w-4" />
+                Add pillar
+              </AdminButton>
+            </div>
+          </>
+        )}
+
+        <div className="flex items-center gap-3 border-t border-[#A7B0BE]/30 pt-4">
+          <AdminButton onClick={onSave} disabled={!form.name.trim()}>
+            <FiSave className="h-4 w-4" />
+            Save division
+          </AdminButton>
+          <AdminButton variant="secondary" onClick={onCancel}>
+            <FiX className="h-4 w-4" />
+            Cancel
+          </AdminButton>
+        </div>
       </div>
-    </div>
+    </Panel>
   );
 }

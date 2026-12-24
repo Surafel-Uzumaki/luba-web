@@ -1,103 +1,201 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FiSave, FiGlobe, FiMail, FiPhone, FiInstagram } from "react-icons/fi";
+import { FiRotateCcw, FiSave } from "react-icons/fi";
 import { useAdmin } from "@/contexts/AdminContext";
 import type { MutableSite } from "@/contexts/AdminContext";
+import {
+  AdminButton,
+  AdminPage,
+  Field,
+  Panel,
+  SaveState,
+  TextArea,
+  TextInput
+} from "@/components/admin/ui";
+import { useSavedFeedback } from "@/components/admin/hooks";
+
+function telLink(phone: string): string {
+  const normalized = phone.replace(/[^\d+]/g, "");
+  return normalized ? `tel:${normalized}` : "";
+}
 
 export function AdminSitePage() {
-  const { data, updateSite } = useAdmin();
+  const { data, updateSite, updateNav } = useAdmin();
   const [form, setForm] = useState<MutableSite>({ ...data.site });
-  const [saved, setSaved] = useState(false);
+  const [nav, setNav] = useState(data.nav);
+  const { saved, notify } = useSavedFeedback();
+  const { saved: navSaved, notify: notifyNav } = useSavedFeedback();
+  const dirty = JSON.stringify(form) !== JSON.stringify(data.site);
+  const navDirty = JSON.stringify(nav) !== JSON.stringify(data.nav);
+
+  const set = <K extends keyof MutableSite>(key: K, value: MutableSite[K]) =>
+    setForm((prev) => ({ ...prev, [key]: value }));
+
+  const setPhone = (index: 0 | 1, value: string) =>
+    setForm((prev) => {
+      const phones: [string, string] = [prev.phones[0] ?? "", prev.phones[1] ?? ""];
+      const phoneTel: [string, string] = [prev.phoneTel[0] ?? "", prev.phoneTel[1] ?? ""];
+      phones[index] = value;
+      phoneTel[index] = telLink(value);
+      return {
+        ...prev,
+        phones,
+        phoneTel,
+        phoneDisplay: phones.filter(Boolean).join("  |  "),
+      };
+    });
 
   const handleSave = () => {
     updateSite(form);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+    notify();
+    if (navDirty) {
+      updateNav(nav);
+      notifyNav();
+    }
   };
 
-  const field = (label: string, key: keyof MutableSite, icon: React.ReactNode, type = "text") => (
-    <div>
-      <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-2 flex items-center gap-1.5">
-        {icon}{label}
-      </label>
-      <input
-        type={type}
-        value={String(form[key])}
-        onChange={(e) => setForm((p) => ({ ...p, [key]: e.target.value }))}
-        className="w-full rounded-xl border border-[#A7B0BE] bg-white px-4 py-3 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] focus:ring-1 focus:ring-[#0E2746]/20 transition-all"
-      />
-    </div>
-  );
+  const handleReset = () => setForm({ ...data.site });
 
   return (
-    <div className="p-6 sm:p-8 max-w-3xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#0E2746]">Site Information</h1>
-        <p className="mt-1 text-sm text-[#A7B0BE]">Edit the core company details used across the site.</p>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-[#A7B0BE] bg-white p-6 sm:p-8 shadow-sm space-y-6"
-      >
-        <div className="grid sm:grid-cols-2 gap-6">
-          {field("Company Name",   "name",           <FiGlobe className="h-3.5 w-3.5" />)}
-          {field("Short Name",     "shortName",      <FiGlobe className="h-3.5 w-3.5" />)}
-          {field("Product Name",   "productName",    <FiGlobe className="h-3.5 w-3.5" />)}
-          {field("Website URL",    "url",            <FiGlobe className="h-3.5 w-3.5" />, "url")}
-          {field("Domain Label",   "domainLabel",    <FiGlobe className="h-3.5 w-3.5" />)}
-          {field("Email",          "email",          <FiMail className="h-3.5 w-3.5" />, "email")}
-          {field("Instagram URL",  "instagram",      <FiInstagram className="h-3.5 w-3.5" />, "url")}
-          {field("Instagram Handle","instagramHandle",<FiInstagram className="h-3.5 w-3.5" />)}
-        </div>
-
-        {/* Phone display */}
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-2 flex items-center gap-1.5">
-            <FiPhone className="h-3.5 w-3.5" />Phone Display
-          </label>
-          <input
-            type="text"
-            value={form.phoneDisplay}
-            onChange={(e) => setForm((p) => ({ ...p, phoneDisplay: e.target.value }))}
-            className="w-full rounded-xl border border-[#A7B0BE] bg-white px-4 py-3 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all"
-          />
-        </div>
-
-        {/* Statement */}
-        <div>
-          <label className="block text-xs font-bold uppercase tracking-widest text-[#0E2746]/60 mb-2">
-            Company Statement
-          </label>
-          <textarea
-            rows={3}
-            value={form.statement}
-            onChange={(e) => setForm((p) => ({ ...p, statement: e.target.value }))}
-            className="w-full rounded-xl border border-[#A7B0BE] bg-white px-4 py-3 text-sm text-[#0E2746] focus:outline-none focus:border-[#0E2746] transition-all resize-none"
-          />
-        </div>
-
-        <div className="pt-2 flex items-center gap-3">
-          <button
-            onClick={handleSave}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0E2746] px-6 py-3 text-sm font-bold text-white hover:bg-[#0E2746]/90 hover:-translate-y-0.5 transition-all shadow-md"
-          >
-            <FiSave className="h-4 w-4" />
-            Save Changes
-          </button>
-          {saved && (
-            <motion.span
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0 }}
-              className="text-sm font-semibold text-green-600"
-            >
-              ✓ Saved successfully
-            </motion.span>
+    <AdminPage
+      title="Site information"
+      description="Company identity and contact details used across the header, footer, contact page, and about page."
+      actions={
+        <>
+          <SaveState saved={saved} />
+          {dirty && (
+            <AdminButton variant="secondary" onClick={handleReset}>
+              <FiRotateCcw className="h-4 w-4" />
+              Discard changes
+            </AdminButton>
           )}
+          <AdminButton onClick={handleSave} disabled={!dirty}>
+            <FiSave className="h-4 w-4" />
+            Save changes
+          </AdminButton>
+        </>
+      }
+    >
+      <Panel title="Identity" description="Public naming for the group and its flagship product.">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Company name">
+            <TextInput value={form.name} onChange={(e) => set("name", e.target.value)} />
+          </Field>
+          <Field label="Short name">
+            <TextInput value={form.shortName} onChange={(e) => set("shortName", e.target.value)} />
+          </Field>
+          <Field label="Flagship product name">
+            <TextInput
+              value={form.productName}
+              onChange={(e) => set("productName", e.target.value)}
+            />
+          </Field>
+          <Field label="Domain label" hint="Shown in the footer copyright line.">
+            <TextInput
+              value={form.domainLabel}
+              onChange={(e) => set("domainLabel", e.target.value)}
+            />
+          </Field>
         </div>
-      </motion.div>
-    </div>
+      </Panel>
+
+      <Panel title="Contact channels" description="Email, phone, and Instagram links rendered site-wide.">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Public website URL">
+            <TextInput type="url" value={form.url} onChange={(e) => set("url", e.target.value)} />
+          </Field>
+          <Field label="Email address">
+            <TextInput
+              type="email"
+              value={form.email}
+              onChange={(e) => set("email", e.target.value)}
+            />
+          </Field>
+          <Field label="Instagram URL">
+            <TextInput
+              type="url"
+              value={form.instagram}
+              onChange={(e) => set("instagram", e.target.value)}
+            />
+          </Field>
+          <Field label="Instagram handle">
+            <TextInput
+              value={form.instagramHandle}
+              onChange={(e) => set("instagramHandle", e.target.value)}
+            />
+          </Field>
+          <Field label="Primary phone">
+            <TextInput
+              value={form.phones[0] ?? ""}
+              placeholder="+251 930 181 328"
+              onChange={(e) => setPhone(0, e.target.value)}
+            />
+          </Field>
+          <Field label="Secondary phone">
+            <TextInput
+              value={form.phones[1] ?? ""}
+              placeholder="+251 941 225 055"
+              onChange={(e) => setPhone(1, e.target.value)}
+            />
+          </Field>
+          <Field
+            label="Phone display text"
+            className="sm:col-span-2"
+            hint="Derived from the numbers above; edit it only to change how they are presented together."
+          >
+            <TextInput
+              value={form.phoneDisplay}
+              onChange={(e) => set("phoneDisplay", e.target.value)}
+            />
+          </Field>
+        </div>
+      </Panel>
+
+      <Panel
+        title="Navigation labels"
+        description="Labels for the six public routes shown in the navbar and footer. Routes themselves stay fixed."
+        action={
+          <>
+            <SaveState saved={navSaved} />
+            {navDirty && (
+              <AdminButton
+                variant="secondary"
+                onClick={() => {
+                  updateNav(nav);
+                  notifyNav();
+                }}
+              >
+                <FiSave className="h-4 w-4" />
+                Save labels
+              </AdminButton>
+            )}
+          </>
+        }
+      >
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {nav.map((item, index) => (
+            <Field key={item.to} label={item.to === "/" ? "Home label" : `${item.to.slice(1)} label`}>
+              <TextInput
+                value={item.label}
+                onChange={(e) =>
+                  setNav((prev) =>
+                    prev.map((entry, i) => (i === index ? { ...entry, label: e.target.value } : entry)),
+                  )
+                }
+              />
+            </Field>
+          ))}
+        </div>
+      </Panel>
+
+      <Panel title="Company statement" description="The paragraph used on the homepage and footer.">
+        <Field label="Statement">
+          <TextArea
+            rows={4}
+            value={form.statement}
+            onChange={(e) => set("statement", e.target.value)}
+          />
+        </Field>
+      </Panel>
+    </AdminPage>
   );
 }

@@ -9,11 +9,15 @@ import {
 } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import { paths } from "@/config/routePaths";
-import { site } from "@/config/site";
+import { useAdmin } from "@/contexts/AdminContext";
 import { staggerContainer, statReveal } from "@/lib/motionVariants";
 import { LubaCafeDemo } from "./LubaCafeDemo";
 
 export function HeroSection() {
+  const { data } = useAdmin();
+  const site = data.site;
+  const hero = data.hero;
+
   return (
     <section className="relative w-full border-b border-[#A7B0BE] bg-white/55 overflow-hidden">
       {/* Precision subtle grid */}
@@ -31,16 +35,16 @@ export function HeroSection() {
           >
             {/* Huge Confident Display Headline */}
             <h1 className="mt-6 font-sans text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#0E2746] leading-[1.03]">
-              Technology that works for the people running it.
+              {hero.headline}
             </h1>
 
             {/* Narrative Sub-Lede */}
             <p className="mt-6 text-xl sm:text-2xl font-normal leading-relaxed text-[#0E2746]/85 max-w-2xl">
-              {site.statement}
+              {hero.statement}
             </p>
 
             <p className="mt-4 text-base leading-relaxed text-[#0E2746]/75 max-w-2xl font-medium">
-              From virtual education and floor software to offensive security and creative media — every division of Luba Technologies Group is built to give clients ownership, not dependency.
+              {hero.subLede}
             </p>
 
             {/* Action Buttons */}

@@ -2,9 +2,13 @@ import { motion } from "framer-motion";
 import { FiMail, FiArrowRight, FiFileText } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import { paths } from "@/config/routePaths";
-import { site } from "@/config/site";
+import { useAdmin } from "@/contexts/AdminContext";
 
 export function CallToAction() {
+  const { data } = useAdmin();
+  const site = data.site;
+  const copy = data.copy;
+
   return (
     <section className="w-full border-t border-[#A7B0BE] bg-white/40 px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
       <motion.div
@@ -27,7 +31,7 @@ export function CallToAction() {
             transition={{ duration: 0.4, delay: 0.1 }}
             className="mt-5 font-sans text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#FFFFFF] leading-tight"
           >
-            Tell us what you want to build, learn, or launch.
+            {copy.ctaTitle}
           </motion.h2>
 
           <motion.p
@@ -37,7 +41,7 @@ export function CallToAction() {
             transition={{ duration: 0.4, delay: 0.2 }}
             className="mt-5 text-lg sm:text-xl text-[#A7B0BE] leading-relaxed max-w-2xl"
           >
-            Every engagement across Luba Technologies Group starts with understanding your exact requirements — whether that is a course track, a software deployment, a security assessment, or a media project.
+            {copy.ctaBody}
           </motion.p>
 
           <motion.div

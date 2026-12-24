@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths } from "@/config/routePaths";
-import { projectKinds } from "@/data/projects";
+import { useAdmin } from "@/contexts/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const revealProps = {
@@ -33,6 +33,9 @@ const cardItem = {
 const projectIcons = [FiCpu, FiLayers, FiBriefcase, FiDatabase];
 
 export function ProjectsPage() {
+  const { data } = useAdmin();
+  const projectKinds = data.projects;
+  const copy = data.copy;
   usePageMeta(
     "Projects — Luba Technologies Group",
     "The kinds of work LUBA Software Solution and LUBA Cyber Solution deliver under Luba Technologies Group. This is not a list of named customers.",
@@ -46,8 +49,8 @@ export function ProjectsPage() {
           <SectionHeading
             as="h1"
             kicker="Forms of Work"
-            title="The kind of work LUBA Cyber & Software Solutions delivers."
-            lede="These are archetypes of operational software built by LUBA Software Solution, the software engineering division of Luba Technologies Group. This is not a public client list. We do not publish named customers, case studies, or confidential financial metrics on this site."
+            title={copy.projectsTitle}
+            lede={copy.projectsLede}
             icon={<FiBriefcase className="h-4 w-4" />}
           />
         </motion.div>

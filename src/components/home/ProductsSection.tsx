@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths } from "@/config/routePaths";
-import { cafeProduct } from "@/data/products";
+import { useAdmin } from "@/contexts/AdminContext";
 
 const capabilityIcons = [
   FiShoppingBag,
@@ -23,6 +23,9 @@ const capabilityIcons = [
 ];
 
 export function ProductsSection() {
+  const { data } = useAdmin();
+  const cafeProduct = data.product;
+
   return (
     <section className="w-full border-t border-[#A7B0BE] bg-white/40 px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
       <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr] lg:items-start">

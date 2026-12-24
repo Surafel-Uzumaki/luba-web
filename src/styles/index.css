@@ -161,7 +161,18 @@
   left: 100%;
 }
 
-/* ─── Utility: Glow Effect ───────────────────────────────────────────────── */
+/* ─── Admin panel: override the site's body background image ─────────────── */
+/* The public site uses a fixed background image. The admin shell must paint  */
+/* over it with its own solid surfaces so no image bleeds through.            */
+.admin-root {
+  background: #f0f2f5 !important;
+  background-image: none !important;
+}
+
+.admin-sidebar {
+  background: #0e2746;
+  background-image: none;
+}
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 20px rgba(14, 39, 70, 0.1); }
   50% { box-shadow: 0 0 30px rgba(14, 39, 70, 0.2); }

@@ -17,10 +17,16 @@ import {
   FiInfo,
   FiPhone,
   FiInstagram,
+  FiLinkedin,
+  FiTwitter,
+  FiYoutube,
+  FiFacebook,
 } from "react-icons/fi";
+import { FaTelegram, FaWhatsapp, FaTiktok } from "react-icons/fa";
+import type { SocialLink } from "@/contexts/AdminContext";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { site } from "@/config/site";
+import { useAdmin } from "@/contexts/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const contactSchema = z.object({
@@ -195,6 +201,8 @@ function ContactForm({ onReady, defaultMessage = "" }: { onReady: (values: Conta
 }
 
 function ReadyNote({ note }: { note: ContactValues }) {
+  const { data } = useAdmin();
+  const site = data.site;
   const [copied, setCopied] = useState(false);
   const formatted = formatNote(note);
 
@@ -269,6 +277,16 @@ function ReadyNote({ note }: { note: ContactValues }) {
 }
 
 export function ContactPage() {
+  const { data } = useAdmin();
+  const site = data.site;
+  const copy = data.copy;
+  const activeSocials = data.socials.filter((s) => s.enabled && s.url);
+
+  const SOCIAL_ICONS: Record<SocialLink["platform"], React.ElementType> = {
+    instagram: FiInstagram, telegram: FaTelegram, whatsapp: FaWhatsapp,
+    tiktok: FaTiktok, linkedin: FiLinkedin, twitter: FiTwitter,
+    youtube: FiYoutube, facebook: FiFacebook, other: FiMail,
+  };
   const [readyNote, setReadyNote] = useState<ContactValues | null>(null);
   const [searchParams] = useSearchParams();
   const divisionParam = searchParams.get("division") ?? "";
@@ -287,8 +305,8 @@ export function ContactPage() {
           <SectionHeading
             as="h1"
             kicker="Direct Engagement"
-            title="Write when you are ready."
-            lede="Whether you are inquiring about LUBA Learn courses, a LUBA Software Solution build, a LUBA Cyber Solution security assessment, or a LUBA Media project — draft your note below. The form validates locally and formats your message for direct email correspondence."
+            title={copy.contactTitle}
+            lede={copy.contactLede}
             icon={<FiMail className="h-4 w-4" />}
           />
         </div>
@@ -346,22 +364,27 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 border-t border-[#A7B0BE] pt-5">
-                <FiInstagram className="h-6 w-6 text-[#0E2746]" />
-                <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E2746]">
-                    Instagram
-                  </h4>
-                  <a
-                    href={site.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-bold text-[#0E2746] hover:underline transition mt-0.5 block"
-                  >
-                    {site.instagramHandle}
-                  </a>
-                </div>
-              </div>
+              {activeSocials.map((social) => {
+                const Icon = SOCIAL_ICONS[social.platform];
+                return (
+                  <div key={social.id} className="flex items-center gap-4 border-t border-[#A7B0BE] pt-5">
+                    <Icon className="h-6 w-6 text-[#0E2746] shrink-0" />
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E2746]">
+                        {social.label}
+                      </h4>
+                      <a
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-[#0E2746] hover:underline transition mt-0.5 block"
+                      >
+                        {social.handle || social.url}
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
 
               <div className="flex items-center gap-4 border-t border-[#A7B0BE] pt-5">
                 <FiClock className="h-6 w-6 text-[#0E2746]" />

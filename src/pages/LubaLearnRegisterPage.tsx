@@ -7,7 +7,7 @@ import {
   FiTrendingUp, FiTerminal, FiLayout,
   FiSmartphone, FiWifi, FiStar,
 } from "react-icons/fi";
-import { site } from "@/config/site";
+import { useAdmin } from "@/contexts/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { paths } from "@/config/routePaths";
 import { Link } from "react-router";
@@ -35,6 +35,25 @@ const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.06 } } };
 const fadeUp  = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" as const } } };
 
 export function LubaLearnRegisterPage() {
+  const { data } = useAdmin();
+  const site = data.site;
+
+  // Course tracks are managed from the admin panel; the static list above only
+  // supplies presentation metadata (icon, colour, description) for known tracks.
+  const courseMeta = new Map(COURSES.map((course) => [course.name, course]));
+  const tracks = (
+    data.divisions.find((d) => d.key === "luba-learn")?.courses ?? []
+  ).map(
+    (name) =>
+      courseMeta.get(name) ?? {
+        name,
+        icon: FiBookOpen,
+        desc: "Course track added from the content admin.",
+        color: "from-[#A7B0BE]/20 to-[#A7B0BE]/5",
+      },
+  );
+  const stats = [{ value: String(tracks.length), label: "Course Tracks" }, ...STATS.slice(1)];
+  const copy = data.copy;
   usePageMeta(
     "Register — LUBA Learn",
     "LUBA Learn course registration opens December 2026. Nine tracks: Cybersecurity, Full-Stack Dev, Graphic Design, Video Editing, Digital Marketing, Python, UI/UX, Mobile App Dev, and Linux & Networking.",
@@ -96,9 +115,9 @@ export function LubaLearnRegisterPage() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-8 font-sans font-bold tracking-tight text-white leading-[1.0] text-[clamp(3rem,8vw,6rem)]"
           >
-            Learn real skills.<br />
+            {copy.registerTitleA}<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A7B0BE] to-white/60">
-              Build your future.
+              {copy.registerTitleB}
             </span>
           </motion.h1>
 
@@ -142,7 +161,7 @@ export function LubaLearnRegisterPage() {
             transition={{ duration: 0.5, delay: 0.45 }}
             className="mt-16 pt-10 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-2xl"
           >
-            {STATS.map((s) => (
+            {stats.map((s) => (
               <div key={s.label}>
                 <div className="text-3xl font-bold text-white tracking-tight">{s.value}</div>
                 <div className="mt-1 text-xs font-semibold uppercase tracking-widest text-[#A7B0BE]">{s.label}</div>
@@ -188,7 +207,7 @@ export function LubaLearnRegisterPage() {
           viewport={{ once: true, amount: 0.05 }}
           className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {COURSES.map((course, i) => {
+          {tracks.map((course, i) => {
             const Icon = course.icon;
             return (
               <motion.div
@@ -400,9 +419,9 @@ export function LubaLearnRegisterPage() {
 
             {/* All courses pill list */}
             <div className="rounded-3xl border border-[#A7B0BE] bg-white/60 p-7">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#0E2746]/50 mb-5">All 9 Tracks</div>
+              <div className="text-xs font-bold uppercase tracking-widest text-[#0E2746]/50 mb-5">All {tracks.length} Tracks</div>
               <div className="flex flex-wrap gap-2">
-                {COURSES.map((c) => {
+                {tracks.map((c) => {
                   const Icon = c.icon;
                   return (
                     <div key={c.name}

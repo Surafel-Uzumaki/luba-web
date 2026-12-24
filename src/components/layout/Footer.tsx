@@ -5,14 +5,35 @@ import {
   FiDatabase,
   FiCheck,
   FiPhone,
-  FiInstagram,
 } from "react-icons/fi";
+import {
+  FiInstagram, FiLinkedin, FiTwitter, FiYoutube, FiFacebook,
+} from "react-icons/fi";
+import { FaTelegram, FaWhatsapp, FaTiktok } from "react-icons/fa";
 import { LubaLogo } from "@/components/ui/LubaLogo";
 import { Button } from "@/components/ui/Button";
-import { navItems, site } from "@/config/site";
+import { useAdmin } from "@/contexts/AdminContext";
+import type { SocialLink } from "@/contexts/AdminContext";
 import { paths as routePaths } from "@/config/routePaths";
 
+const SOCIAL_ICONS: Record<SocialLink["platform"], React.ElementType> = {
+  instagram: FiInstagram,
+  telegram:  FaTelegram,
+  whatsapp:  FaWhatsapp,
+  tiktok:    FaTiktok,
+  linkedin:  FiLinkedin,
+  twitter:   FiTwitter,
+  youtube:   FiYoutube,
+  facebook:  FiFacebook,
+  other:     FiMail,
+};
+
 export function Footer() {
+  const { data } = useAdmin();
+  const site = data.site;
+  const navItems = data.nav;
+  const activeSocials = data.socials.filter((s) => s.enabled && s.url);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -150,18 +171,26 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Instagram */}
-            <div className="mt-3 flex items-center gap-2">
-              <FiInstagram className="h-4 w-4 text-[#0E2746] shrink-0" />
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-bold text-[#0E2746] underline decoration-[#A7B0BE] hover:decoration-[#0E2746] transition"
-              >
-                {site.instagramHandle}
-              </a>
-            </div>
+            {/* Social channels */}
+            {activeSocials.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-3">
+                {activeSocials.map((social) => {
+                  const Icon = SOCIAL_ICONS[social.platform];
+                  return (
+                    <a
+                      key={social.id}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#A7B0BE] bg-white/55 px-3.5 py-1.5 text-xs font-semibold text-[#0E2746] transition-all hover:border-[#0E2746] hover:bg-white"
+                    >
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
+                      <span>{social.handle || social.label}</span>
+                    </a>
+                  );
+                })}
+              </div>
+            )}
 
             <div className="mt-4 rounded-lg border border-[#A7B0BE] bg-white/55 p-3 text-xs leading-relaxed text-[#0E2746]/75">
               This public site does not send server emails. Notes drafted via the contact page are generated locally in your browser.

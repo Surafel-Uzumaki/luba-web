@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths } from "@/config/routePaths";
-import { divisions } from "@/data/services";
+import { useAdmin } from "@/contexts/AdminContext";
 import type { Service } from "@/data/services";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { staggerContainer as container, cardReveal as cardItem } from "@/lib/motionVariants";
@@ -79,6 +79,9 @@ function ServiceIcon({ service, large = false }: { service: Service; large?: boo
 }
 
 export function ServicesPage() {
+  const { data } = useAdmin();
+  const divisions = data.divisions;
+  const copy = data.copy;
   usePageMeta(
     "Services — Luba Technologies Group",
     "Luba Technologies Group delivers education through LUBA Learn, software engineering through LUBA Software Solution, cybersecurity through LUBA Cyber Solution, and brand design through LUBA Media.",
@@ -92,8 +95,8 @@ export function ServicesPage() {
           <SectionHeading
             as="h1"
             kicker=""
-            title="Four divisions built for client ownership."
-            lede="LUBA Learn educates. LUBA Software Solution builds single-tenant software. LUBA Cyber Solution conducts security assessments. LUBA Media designs and manages brand presence. Every engagement is scoped, executed, and handed over — not rented."
+            title={copy.servicesTitle}
+            lede={copy.servicesLede}
             icon={<FiLayers className="h-4 w-4" />}
           />
         </motion.div>
