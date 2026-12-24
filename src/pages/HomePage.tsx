@@ -2,7 +2,7 @@ import { CallToAction } from "@/components/home/CallToAction";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ProductsSection } from "@/components/home/ProductsSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 export function HomePage() {

@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import { PageLayout } from "@/components/layout/PageLayout";
-import { AdminLayout } from "@/components/admin/AdminLayout";
-import { AdminGuard } from "@/components/admin/AdminGuard";
+import { AdminLayout } from "@/admin/components/AdminLayout";
+import { AdminGuard } from "@/admin/components/AdminGuard";
 import { paths } from "@/config/routePaths";
 
 import { AboutPage }              from "@/pages/AboutPage";
@@ -14,18 +14,18 @@ import { ProjectsPage }           from "@/pages/ProjectsPage";
 import { RouteErrorPage }         from "@/pages/RouteErrorPage";
 import { ServicesPage }           from "@/pages/ServicesPage";
 
-import { AdminLoginPage }         from "@/pages/admin/AdminLoginPage";
-import { AdminDashboard }         from "@/pages/admin/AdminDashboard";
-import { AdminSitePage }          from "@/pages/admin/AdminSitePage";
-import { AdminHeroPage }          from "@/pages/admin/AdminHeroPage";
-import { AdminServicesPage }      from "@/pages/admin/AdminServicesPage";
-import { AdminDivisionsPage }     from "@/pages/admin/AdminDivisionsPage";
-import { AdminProjectsPage }      from "@/pages/admin/AdminProjectsPage";
-import { AdminProductsPage }      from "@/pages/admin/AdminProductsPage";
-import { AdminCoursesPage }       from "@/pages/admin/AdminCoursesPage";
-import { AdminCopyPage }          from "@/pages/admin/AdminCopyPage";
-import { AdminSocialsPage }       from "@/pages/admin/AdminSocialsPage";
-import { AdminSettingsPage }      from "@/pages/admin/AdminSettingsPage";
+import { AdminLoginPage }         from "@/admin/pages/AdminLoginPage";
+import { AdminDashboard }         from "@/admin/pages/AdminDashboard";
+import { AdminSitePage }          from "@/admin/pages/AdminSitePage";
+import { AdminHeroPage }          from "@/admin/pages/AdminHeroPage";
+import { AdminServicesPage }      from "@/admin/pages/AdminServicesPage";
+import { AdminDivisionsPage }     from "@/admin/pages/AdminDivisionsPage";
+import { AdminProjectsPage }      from "@/admin/pages/AdminProjectsPage";
+import { AdminProductsPage }      from "@/admin/pages/AdminProductsPage";
+import { AdminCoursesPage }       from "@/admin/pages/AdminCoursesPage";
+import { AdminCopyPage }          from "@/admin/pages/AdminCopyPage";
+import { AdminSocialsPage }       from "@/admin/pages/AdminSocialsPage";
+import { AdminSettingsPage }      from "@/admin/pages/AdminSettingsPage";
 
 export const router = createBrowserRouter([
   /* ── Public site ───────────────────────────────────── */

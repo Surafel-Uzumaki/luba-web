@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FiChevronDown, FiChevronUp, FiEdit2, FiPlus, FiSave, FiTrash2, FiX } from "react-icons/fi";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import type { Service } from "@/data/services";
 import {
   AdminButton,
@@ -13,8 +13,8 @@ import {
   StatusPill,
   TextArea,
   TextInput
-} from "@/components/admin/ui";
-import { useSavedFeedback } from "@/components/admin/hooks";
+} from "@/admin/components/ui";
+import { useSavedFeedback } from "@/admin/components/hooks";
 
 const EMPTY: Service = {
   id: "",

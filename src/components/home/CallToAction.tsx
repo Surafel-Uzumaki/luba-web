@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { FiMail, FiArrowRight, FiFileText } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import { paths } from "@/config/routePaths";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 
 export function CallToAction() {
   const { data } = useAdmin();

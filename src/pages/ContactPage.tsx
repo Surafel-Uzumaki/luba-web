@@ -23,10 +23,10 @@ import {
   FiFacebook,
 } from "react-icons/fi";
 import { FaTelegram, FaWhatsapp, FaTiktok } from "react-icons/fa";
-import type { SocialLink } from "@/contexts/AdminContext";
+import type { SocialLink } from "@/context/AdminContext";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const contactSchema = z.object({

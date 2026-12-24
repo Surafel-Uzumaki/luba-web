@@ -6,8 +6,8 @@ import {
 import {
   FaTelegram, FaWhatsapp, FaTiktok,
 } from "react-icons/fa";
-import { useAdmin } from "@/contexts/AdminContext";
-import type { SocialLink } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
+import type { SocialLink } from "@/context/AdminContext";
 import {
   AdminButton,
   AdminPage,
@@ -17,8 +17,8 @@ import {
   Panel,
   SaveState,
   TextInput,
-} from "@/components/admin/ui";
-import { useSavedFeedback } from "@/components/admin/hooks";
+} from "@/admin/components/ui";
+import { useSavedFeedback } from "@/admin/components/hooks";
 
 type Platform = SocialLink["platform"];
 

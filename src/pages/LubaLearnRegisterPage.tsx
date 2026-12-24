@@ -7,7 +7,7 @@ import {
   FiTrendingUp, FiTerminal, FiLayout,
   FiSmartphone, FiWifi, FiStar,
 } from "react-icons/fi";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { paths } from "@/config/routePaths";
 import { Link } from "react-router";

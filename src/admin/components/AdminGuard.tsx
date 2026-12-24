@@ -1,5 +1,5 @@
 import { Navigate } from "react-router";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import { paths } from "@/config/routePaths";
 
 export function AdminGuard({ children }: { children: React.ReactNode }) {

@@ -12,8 +12,8 @@ import {
 import { FaTelegram, FaWhatsapp, FaTiktok } from "react-icons/fa";
 import { LubaLogo } from "@/components/ui/LubaLogo";
 import { Button } from "@/components/ui/Button";
-import { useAdmin } from "@/contexts/AdminContext";
-import type { SocialLink } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
+import type { SocialLink } from "@/context/AdminContext";
 import { paths as routePaths } from "@/config/routePaths";
 
 const SOCIAL_ICONS: Record<SocialLink["platform"], React.ElementType> = {

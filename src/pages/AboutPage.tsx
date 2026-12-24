@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { paths } from "@/config/routePaths";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 import { staggerContainer as container, cardReveal as cardItem } from "@/lib/motionVariants";

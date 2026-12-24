@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { FiDownload, FiEye, FiEyeOff, FiKey, FiRefreshCw, FiAlertTriangle, FiUpload } from "react-icons/fi";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import {
   AdminButton,
   AdminPage,
@@ -9,7 +9,7 @@ import {
   Field,
   Panel,
   TextInput,
-} from "@/components/admin/ui";
+} from "@/admin/components/ui";
 
 export function AdminSettingsPage() {
   const { changePassword, resetToDefaults, exportContent, importContent } = useAdmin();

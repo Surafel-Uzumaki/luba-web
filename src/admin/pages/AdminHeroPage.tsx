@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiRotateCcw, FiSave } from "react-icons/fi";
-import { useAdmin } from "@/contexts/AdminContext";
-import type { MutableHero } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
+import type { MutableHero } from "@/context/AdminContext";
 import {
   AdminButton,
   AdminPage,
@@ -10,8 +10,8 @@ import {
   SaveState,
   TextArea,
   TextInput
-} from "@/components/admin/ui";
-import { useSavedFeedback } from "@/components/admin/hooks";
+} from "@/admin/components/ui";
+import { useSavedFeedback } from "@/admin/components/hooks";
 
 export function AdminHeroPage() {
   const { data, updateHero, updateSite } = useAdmin();

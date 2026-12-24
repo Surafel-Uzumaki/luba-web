@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiEye, FiEyeOff, FiPlus, FiRotateCcw, FiSave, FiTrash2 } from "react-icons/fi";
-import { useAdmin } from "@/contexts/AdminContext";
-import type { MutableProduct } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
+import type { MutableProduct } from "@/context/AdminContext";
 import {
   AdminButton,
   AdminPage,
@@ -11,8 +11,8 @@ import {
   SaveState,
   TextArea,
   TextInput
-} from "@/components/admin/ui";
-import { useSavedFeedback } from "@/components/admin/hooks";
+} from "@/admin/components/ui";
+import { useSavedFeedback } from "@/admin/components/hooks";
 
 export function AdminProductsPage() {
   const { data, updateProduct } = useAdmin();

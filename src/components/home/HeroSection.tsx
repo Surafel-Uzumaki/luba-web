@@ -9,7 +9,7 @@ import {
 } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import { paths } from "@/config/routePaths";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import { staggerContainer, statReveal } from "@/lib/motionVariants";
 import { LubaCafeDemo } from "./LubaCafeDemo";
 

@@ -17,7 +17,7 @@ import {
   FiShare2,
   FiX,
 } from "react-icons/fi";
-import { useAdmin } from "@/contexts/AdminContext";
+import { useAdmin } from "@/context/AdminContext";
 import { paths } from "@/config/routePaths";
 import { cn } from "@/lib/cn";
 
