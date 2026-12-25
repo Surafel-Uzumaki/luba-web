@@ -88,7 +88,7 @@ export function ProjectsPage() {
                 variants={cardItem}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.99 }}
-                className="rounded-3xl border border-[#A7B0BE] bg-white/40 p-8 sm:p-12 shadow-2xs hover:border-[#0E2746] hover:shadow-md transition-all grid gap-10 lg:grid-cols-[1.5fr_1fr]"
+                className="rounded-3xl border border-[#A7B0BE] bg-white/40 p-8 sm:p-12 shadow-2xs hover:border-[#0E2746] hover:shadow-md transition-all grid grid-cols-1 gap-6 lg:gap-10 lg:grid-cols-[1.5fr_1fr]"
               >
                 <div>
                   <div className="flex items-center gap-3">
@@ -100,7 +100,7 @@ export function ProjectsPage() {
                     </span>
                   </div>
 
-                  <h2 className="mt-5 font-sans text-3xl sm:text-4xl font-semibold text-[#0E2746]">
+                  <h2 className="mt-5 font-sans text-xl sm:text-3xl sm:text-4xl font-semibold text-[#0E2746]">
                     {project.title}
                   </h2>
 

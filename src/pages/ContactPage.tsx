@@ -325,7 +325,7 @@ export function ContactPage() {
             </span>
           </div>
         )}
-        <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr]">
+        <div className="grid gap-10 grid-cols-1 lg:gap-16 lg:grid-cols-[1fr_1.3fr]">
           {/* Left Column: Direct Address & Security details */}
           <div className="space-y-8">
             <div className="rounded-3xl border-2 border-[#0E2746] bg-white/40 p-8 sm:p-10 shadow-md">

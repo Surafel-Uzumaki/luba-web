@@ -19,7 +19,7 @@ export function PageLayout() {
   }, [pathname]);
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col text-[#0E2746] selection:bg-[#0E2746] selection:text-[#FFFFFF]">
+    <div className="relative min-h-screen w-full max-w-[100vw] overflow-x-hidden flex flex-col text-[#0E2746] selection:bg-[#0E2746] selection:text-[#FFFFFF]">
       {/* Top Precision Reading Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-[#0E2746] z-50 origin-left"

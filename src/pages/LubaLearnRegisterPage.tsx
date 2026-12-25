@@ -283,7 +283,7 @@ export function LubaLearnRegisterPage() {
           TRACKS + CONTACT SPLIT
       ══════════════════════════════════════════════ */}
       <section className="w-full px-6 py-24 sm:px-10 sm:py-32 lg:px-16">
-        <div className="grid gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
+        <div className="grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-[1fr_420px] lg:items-start">
 
           {/* Left — track pills + who it's for */}
           <motion.div

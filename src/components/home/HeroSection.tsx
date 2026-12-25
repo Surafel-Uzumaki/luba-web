@@ -109,7 +109,7 @@ export function HeroSection() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.25, 0.1, 0.25, 1] }}
-            className="w-full"
+            className="w-full overflow-hidden min-w-0"
           >
             <LubaCafeDemo />
           </motion.div>
@@ -126,7 +126,7 @@ export function HeroSection() {
           viewport={{ once: true, amount: 0.2 }}
         >
           <motion.div variants={statReveal} className="border-l-2 border-[#0E2746] pl-5">
-            <span className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0E2746] tabular-nums">
+            <span className="font-sans text-2xl sm:text-4xl lg:text-5xl font-bold text-[#0E2746] tabular-nums">
               100%
             </span>
             <p className="text-xs font-bold text-[#0E2746] uppercase tracking-widest mt-1">
@@ -136,7 +136,7 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div variants={statReveal} className="border-l-2 border-[#0E2746] pl-5">
-            <span className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0E2746] tabular-nums">
+            <span className="font-sans text-2xl sm:text-4xl lg:text-5xl font-bold text-[#0E2746] tabular-nums">
               0%
             </span>
             <p className="text-xs font-bold text-[#0E2746] uppercase tracking-widest mt-1">
@@ -146,7 +146,7 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div variants={statReveal} className="border-l-2 border-[#0E2746] pl-5">
-            <span className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0E2746] tabular-nums">
+            <span className="font-sans text-2xl sm:text-4xl lg:text-5xl font-bold text-[#0E2746] tabular-nums">
               Zero
             </span>
             <p className="text-xs font-bold text-[#0E2746] uppercase tracking-widest mt-1">
@@ -156,7 +156,7 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div variants={statReveal} className="border-l-2 border-[#0E2746] pl-5">
-            <span className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0E2746] tabular-nums">
+            <span className="font-sans text-2xl sm:text-4xl lg:text-5xl font-bold text-[#0E2746] tabular-nums">
               Direct
             </span>
             <p className="text-xs font-bold text-[#0E2746] uppercase tracking-widest mt-1">

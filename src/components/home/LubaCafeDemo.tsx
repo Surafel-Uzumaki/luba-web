@@ -70,7 +70,7 @@ export function LubaCafeDemo() {
   };
 
   return (
-    <div className="w-full rounded-2xl border-2 border-[#0E2746] bg-white/40 shadow-2xl overflow-hidden text-[#0E2746]">
+    <div className="w-full max-w-full rounded-2xl border-2 border-[#0E2746] bg-white/40 shadow-2xl overflow-hidden text-[#0E2746]">
       {/* Terminal Top Bar */}
       <div className="flex flex-wrap items-center justify-between border-b border-[#A7B0BE] bg-[#0E2746] px-5 py-4 text-[#FFFFFF]">
           <div className="flex items-center gap-3">

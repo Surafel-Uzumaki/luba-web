@@ -93,7 +93,7 @@ export function AboutPage() {
           <span className="text-xs font-bold uppercase tracking-widest text-[#0E2746]">
             The Luba Approach
           </span>
-          <h2 className="mt-3 font-sans text-4xl sm:text-5xl font-semibold text-[#0E2746]">
+          <h2 className="mt-3 font-sans text-2xl sm:text-4xl sm:text-5xl font-semibold text-[#0E2746]">
             {copy.aboutTitle}
           </h2>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-[#0E2746]/80 font-normal">

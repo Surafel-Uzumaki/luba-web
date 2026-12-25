@@ -28,7 +28,7 @@ export function ProductsSection() {
 
   return (
     <section className="w-full border-t border-[#A7B0BE] bg-white/40 px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16">
-      <div className="grid gap-16 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+      <div className="grid grid-cols-1 gap-10 lg:gap-16 lg:grid-cols-[1fr_1.3fr] lg:items-start">
         {/* Left Column: Heading and Core Commitments */}
         <div>
           <SectionHeading

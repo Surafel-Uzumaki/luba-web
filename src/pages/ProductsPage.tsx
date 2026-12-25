@@ -128,7 +128,7 @@ export function ProductsPage() {
             <FiSliders className="h-3.5 w-3.5" />
             <span>Interactive Scoping Tool</span>
           </div>
-          <h2 className="mt-4 font-sans text-4xl sm:text-5xl font-semibold text-[#0E2746]">
+          <h2 className="mt-4 font-sans text-2xl sm:text-4xl sm:text-5xl font-semibold text-[#0E2746]">
             Choose the operational scope for your build
           </h2>
           <p className="mt-3 text-lg text-[#0E2746]/75">
@@ -136,7 +136,7 @@ export function ProductsPage() {
           </p>
         </motion.div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.3fr_0.9fr]">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:gap-10 lg:grid-cols-[1.3fr_0.9fr]">
           {/* Options grid */}
           <motion.div
             className="grid gap-4 sm:grid-cols-2"
