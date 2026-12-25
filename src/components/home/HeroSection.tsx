@@ -24,7 +24,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-architect-grid pointer-events-none opacity-40" />
 
       {/* Main Full-Width Hero Container */}
-      <div className="relative w-full px-6 pt-16 pb-20 sm:px-10 sm:pt-24 sm:pb-28 lg:px-16">
+      <div className="relative w-full px-4 pt-10 pb-16 sm:px-10 sm:pt-24 sm:pb-28 lg:px-16">
         <div className="grid gap-16 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           {/* Left Column: Bold Typography & Manifesto */}
           <motion.div
@@ -34,12 +34,12 @@ export function HeroSection() {
             className="flex flex-col justify-center"
           >
             {/* Huge Confident Display Headline */}
-            <h1 className="mt-6 font-sans text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#0E2746] leading-[1.03]">
+            <h1 className="mt-4 font-sans text-[2.4rem] leading-[1.08] sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#0E2746] sm:leading-[1.03]">
               {hero.headline}
             </h1>
 
             {/* Narrative Sub-Lede */}
-            <p className="mt-6 text-xl sm:text-2xl font-normal leading-relaxed text-[#0E2746]/85 max-w-2xl">
+            <p className="mt-4 text-base sm:text-xl sm:text-2xl font-normal leading-relaxed text-[#0E2746]/85 max-w-2xl">
               {hero.statement}
             </p>
 
@@ -61,7 +61,7 @@ export function HeroSection() {
             </div>
 
             {/* Four-Division Pillar Matrix */}
-            <div className="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-4 border-t border-[#A7B0BE] pt-8">
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 sm:mt-14 border-t border-[#A7B0BE] pt-6 sm:pt-8">
               <div className="flex flex-col">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0E2746]">
                   <FiBookOpen className="h-4 w-4" />
@@ -117,7 +117,7 @@ export function HeroSection() {
       </div>
 
       {/* Edge-to-Edge Architectural Metrics Strip */}
-      <div className="w-full border-t border-[#A7B0BE]/60 bg-white/55 px-6 py-12 sm:px-10 lg:px-16">
+      <div className="w-full border-t border-[#A7B0BE]/60 bg-white/55 px-4 py-8 sm:px-10 lg:px-16">
         <motion.div
           className="grid grid-cols-2 gap-8 lg:grid-cols-4"
           variants={staggerContainer}

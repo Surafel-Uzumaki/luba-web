@@ -97,7 +97,7 @@ export function ProductsPage() {
   return (
     <div className="w-full bg-white/40">
       {/* Product Hero Header */}
-      <header className="w-full border-b border-[#A7B0BE] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 bg-architect-grid">
+      <header className="w-full border-b border-[#A7B0BE] px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16 bg-architect-grid">
         <motion.div className="max-w-5xl" {...revealProps}>
           <SectionHeading
             as="h1"
@@ -122,7 +122,7 @@ export function ProductsPage() {
       </header>
 
       {/* Interactive Deployment Scoping Tool */}
-      <section className="w-full border-b border-[#A7B0BE] bg-white/40 px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
+      <section className="w-full border-b border-[#A7B0BE] bg-white/40 px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16">
         <motion.div className="max-w-4xl" {...revealProps}>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#A7B0BE] bg-white/40 px-4 py-1 text-xs font-bold tracking-widest uppercase text-[#0E2746]">
             <FiSliders className="h-3.5 w-3.5" />
@@ -240,7 +240,7 @@ export function ProductsPage() {
       </section>
 
       {/* Capabilities Deep-Dive */}
-      <section className="w-full px-6 py-20 sm:px-10 sm:py-28 lg:px-16 border-b border-[#A7B0BE]">
+      <section className="w-full px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16 border-b border-[#A7B0BE]">
         <motion.div {...revealProps}>
           <SectionHeading
             kicker="Product Capabilities"
@@ -279,7 +279,7 @@ export function ProductsPage() {
       </section>
 
       {/* Architectural Boundaries */}
-      <section className="w-full px-6 py-20 sm:px-10 sm:py-28 lg:px-16 bg-white/40">
+      <section className="w-full px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16 bg-white/40">
         <motion.div className="max-w-4xl" {...revealProps}>
           <SectionHeading
             kicker="Deliberate Boundaries"

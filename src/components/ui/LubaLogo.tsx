@@ -10,11 +10,11 @@ export function LubaLogo({ className, theme = "light", size = "md" }: LubaLogoPr
   const isDark = theme === "dark";
 
   /* ── size scale ──────────────────────────────────────── */
-  const markH   = { sm: 40,     md: 56,       lg: 72      }[size];
-  const luba    = { sm: "1.3rem", md: "1.9rem", lg: "2.5rem" }[size];
-  const tagSize = { sm: "0.6rem", md: "0.72rem", lg: "0.88rem" }[size];
-  const tagLS   = { sm: "0.18em", md: "0.2em", lg: "0.22em" }[size];
-  const gap     = { sm: "gap-2.5", md: "gap-3", lg: "gap-4" }[size];
+  const markH   = { sm: 28,  md: 36,  lg: 50  }[size];
+  const luba    = { sm: "1rem",   md: "1.3rem",  lg: "1.8rem" }[size];
+  const tagSize = { sm: "0.45rem", md: "0.55rem", lg: "0.68rem" }[size];
+  const tagLS   = { sm: "0.12em",  md: "0.15em",  lg: "0.18em" }[size];
+  const gap     = { sm: "gap-1.5", md: "gap-2.5", lg: "gap-3"  }[size];
 
   /* ── colours ─────────────────────────────────────────── */
   const markFill = isDark ? "#E8ECF2" : "#0E2746";

@@ -90,7 +90,7 @@ export function ServicesPage() {
   return (
     <div className="w-full">
       {/* Page Header */}
-      <header className="w-full border-b border-[#A7B0BE] bg-white/55 px-6 py-20 sm:px-10 sm:py-28 lg:px-16 bg-architect-grid">
+      <header className="w-full border-b border-[#A7B0BE] bg-white/55 px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16 bg-architect-grid">
         <motion.div className="max-w-5xl" {...revealProps}>
           <SectionHeading
             as="h1"
@@ -106,7 +106,7 @@ export function ServicesPage() {
       {divisions.map((division, divIdx) => (
         <section
           key={division.key}
-          className="w-full border-b border-[#A7B0BE] bg-white/55 px-6 py-20 sm:px-10 sm:py-24 lg:px-16"
+          className="w-full border-b border-[#A7B0BE] bg-white/55 px-4 py-10 sm:px-10 sm:py-20 sm:py-24 lg:px-16"
         >
           <motion.div
             className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between mb-12"
@@ -269,7 +269,7 @@ export function ServicesPage() {
       ))}
 
       {/* Engagement Pipeline */}
-      <section className="w-full bg-white/55 px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
+      <section className="w-full bg-white/55 px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16">
         <motion.div className="max-w-4xl" {...revealProps}>
           <SectionHeading
             kicker="Engagement Pipeline"

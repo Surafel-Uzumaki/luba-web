@@ -88,8 +88,9 @@ export function LubaCafeDemo() {
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex border-b border-[#A7B0BE] bg-white/40 px-4 pt-3">
+      {/* Tabs — scrollable on mobile */}
+      <div className="flex border-b border-[#A7B0BE] bg-white/40 px-4 pt-3 overflow-x-auto scrollbar-hide">
+        <div className="flex min-w-max">
         <button
           onClick={() => setActiveTab("pos")}
           className={cn(
@@ -126,6 +127,7 @@ export function LubaCafeDemo() {
           <FiShield className="h-3.5 w-3.5" />
           <span>Audit Ledger</span>
         </button>
+        </div>
       </div>
 
       {/* Tab Contents */}

@@ -38,13 +38,13 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-300 ease-out border-b",
+        "sticky top-0 z-40 w-full transition-all duration-300 ease-out border-b overflow-hidden",
         scrolled
-          ? "bg-white/65 backdrop-blur-md border-[#A7B0BE] shadow-sm py-3"
-          : "bg-white/50 border-[#A7B0BE]/40 py-4"
+          ? "bg-white/65 backdrop-blur-md border-[#A7B0BE] shadow-sm py-2 sm:py-3"
+          : "bg-white/50 border-[#A7B0BE]/40 py-2 sm:py-4"
       )}
     >
-      <div className="w-full px-6 sm:px-10 lg:px-16 flex items-center justify-between">
+      <div className="w-full px-4 sm:px-6 lg:px-16 flex items-center justify-between gap-2">
         {/* Brand Logo */}
         <NavLink
           to={paths.home}

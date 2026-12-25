@@ -44,7 +44,7 @@ export function ProjectsPage() {
   return (
     <div className="w-full bg-white/40">
       {/* Header */}
-      <header className="w-full border-b border-[#A7B0BE] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 bg-architect-grid">
+      <header className="w-full border-b border-[#A7B0BE] px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16 bg-architect-grid">
         <motion.div className="max-w-5xl" {...revealProps}>
           <SectionHeading
             as="h1"
@@ -72,7 +72,7 @@ export function ProjectsPage() {
       </div>
 
       {/* Project Archetypes — staggered */}
-      <section className="w-full px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
+      <section className="w-full px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16">
         <motion.div
           className="space-y-10"
           variants={container}

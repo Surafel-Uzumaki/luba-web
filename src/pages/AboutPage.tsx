@@ -75,7 +75,7 @@ export function AboutPage() {
   return (
     <div className="w-full bg-white/40">
       {/* Page Header */}
-      <header className="w-full border-b border-[#A7B0BE] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 bg-architect-grid">
+      <header className="w-full border-b border-[#A7B0BE] px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16 bg-architect-grid">
         <motion.div className="max-w-5xl" {...revealProps}>
           <SectionHeading
             as="h1"
@@ -88,7 +88,7 @@ export function AboutPage() {
       </header>
 
       {/* Main Philosophy Section */}
-      <section className="w-full grid gap-16 border-b border-[#A7B0BE] px-6 py-20 sm:px-10 lg:grid-cols-2 lg:px-16 lg:py-28">
+      <section className="w-full grid gap-16 border-b border-[#A7B0BE] px-4 py-10 sm:px-10 sm:py-20 lg:grid-cols-2 lg:px-16 lg:py-28">
         <motion.div {...revealProps}>
           <span className="text-xs font-bold uppercase tracking-widest text-[#0E2746]">
             The Luba Approach
@@ -186,7 +186,7 @@ export function AboutPage() {
       </section>
 
       {/* The 3 Core Principles */}
-      <section className="w-full px-6 py-20 sm:px-10 sm:py-28 lg:px-16 border-b border-[#A7B0BE]">
+      <section className="w-full px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16 border-b border-[#A7B0BE]">
         <motion.div {...revealProps}>
           <SectionHeading
             kicker=""
@@ -245,7 +245,7 @@ export function AboutPage() {
       </section>
 
       {/* Technical Standards Grid */}
-      <section className="w-full px-6 py-20 sm:px-10 sm:py-28 lg:px-16 bg-white/40">
+      <section className="w-full px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16 bg-white/40">
         <motion.div className="max-w-4xl" {...revealProps}>
           <SectionHeading
             kicker="Group Standards"

@@ -240,7 +240,7 @@ export function ServicesSection() {
   const copy = data.copy;
 
   return (
-    <section className="w-full border-t border-[#A7B0BE] bg-white/55 px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
+    <section className="w-full border-t border-[#A7B0BE] bg-white/55 px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16">
       {/* Section heading row */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}

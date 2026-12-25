@@ -10,7 +10,7 @@ export function CallToAction() {
   const copy = data.copy;
 
   return (
-    <section className="w-full border-t border-[#A7B0BE] bg-white/40 px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
+    <section className="w-full border-t border-[#A7B0BE] bg-white/40 px-4 py-10 sm:px-10 sm:py-20 sm:py-28 lg:px-16">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}

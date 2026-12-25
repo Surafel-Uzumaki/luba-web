@@ -300,8 +300,8 @@ export function ContactPage() {
   return (
     <div className="w-full bg-white/40">
       {/* Header */}
-      <header className="w-full border-b border-[#A7B0BE] px-6 py-20 sm:px-10 sm:py-28 lg:px-16 bg-architect-grid">
-        <div className="max-w-5xl">
+      <header className="w-full border-b border-[#A7B0BE] px-4 py-10 sm:px-10 sm:py-28 lg:px-16 bg-architect-grid">
+        <div className="w-full max-w-5xl">
           <SectionHeading
             as="h1"
             kicker="Direct Engagement"
@@ -313,7 +313,7 @@ export function ContactPage() {
       </header>
 
       {/* Main Grid */}
-      <section className="w-full px-6 py-20 sm:px-10 sm:py-28 lg:px-16">
+      <section className="w-full px-4 py-10 sm:px-10 sm:py-28 lg:px-16">
         {/* Division pre-selection indicator */}
         {divisionParam && divisionPrefills[divisionParam] && (
           <div className="mb-10 inline-flex items-center gap-2 rounded-full border border-[#0E2746] bg-[#0E2746] px-4 py-1.5 text-xs font-bold tracking-widest uppercase text-[#E8ECF2]">
@@ -330,7 +330,7 @@ export function ContactPage() {
           <div className="space-y-8">
             <div className="rounded-3xl border-2 border-[#0E2746] bg-white/40 p-8 sm:p-10 shadow-md">
               <span className="kicker">Official Inquiries Address</span>
-              <p className="mt-4 font-sans text-3xl sm:text-4xl font-bold text-[#0E2746]">
+              <p className="mt-4 font-sans text-xl sm:text-3xl sm:text-4xl font-bold text-[#0E2746] break-all">
                 <a
                   className="underline decoration-[#A7B0BE] hover:decoration-[#0E2746] transition"
                   href={`mailto:${site.email}`}
