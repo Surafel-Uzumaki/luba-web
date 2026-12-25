@@ -24,7 +24,7 @@ export function SectionHeading({
   const isDark = theme === "dark";
 
   return (
-    <div className={cn("max-w-4xl", align === "center" && "mx-auto text-center")}>
+    <div className={cn("w-full max-w-4xl", align === "center" && "mx-auto text-center")}>
       {/* Kicker pill — 1px border, tight tracking, no decorative flanking lines */}
       {kicker && (
         <div
@@ -46,7 +46,7 @@ export function SectionHeading({
       <Title
         className={cn(
           "font-sans font-semibold tracking-tight leading-[1.06]",
-          "text-4xl sm:text-5xl lg:text-6xl",
+          "text-[1.75rem] leading-tight sm:text-4xl sm:text-5xl lg:text-6xl",
           isDark ? "text-[#E8ECF2]" : "text-[#0E2746]"
         )}
       >
@@ -57,7 +57,7 @@ export function SectionHeading({
       {lede && (
         <p
           className={cn(
-            "mt-5 text-lg sm:text-xl leading-relaxed font-normal max-w-3xl",
+            "mt-4 text-base sm:text-lg sm:text-xl leading-relaxed font-normal max-w-3xl",
             isDark ? "text-[#A7B0BE]" : "text-[#0E2746]/75"
           )}
         >
