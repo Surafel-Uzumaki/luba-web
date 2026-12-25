@@ -140,7 +140,7 @@ export function LubaCafeDemo() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.18, ease: "easeOut" }}
-              className="grid gap-6 sm:grid-cols-[1.1fr_1.2fr]"
+              className="grid gap-6 grid-cols-1 sm:grid-cols-[1.1fr_1.2fr]"
             >
               {/* Menu items picker */}
               <div>

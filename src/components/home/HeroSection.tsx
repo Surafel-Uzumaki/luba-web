@@ -34,7 +34,7 @@ export function HeroSection() {
             className="flex flex-col justify-center"
           >
             {/* Huge Confident Display Headline */}
-            <h1 className="mt-4 font-sans text-[2.4rem] leading-[1.08] sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#0E2746] sm:leading-[1.03]">
+            <h1 className="mt-4 font-sans text-[1.9rem] leading-[1.1] sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#0E2746] sm:leading-[1.03]">
               {hero.headline}
             </h1>
 
