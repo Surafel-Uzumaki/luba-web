@@ -5,6 +5,7 @@ import { services as defaultServices, divisions as defaultDivisions } from "@/da
 import { projectKinds as defaultProjects } from "@/data/projects";
 import { cafeProduct as defaultProduct } from "@/data/products";
 import { site as defaultSite, navItems as defaultNavItems } from "@/config/site";
+import { loadContent, saveContent } from "@/lib/supabase";
 
 // Mutable versions of the strict site / product types.
 export type SocialLink = {
@@ -196,34 +197,61 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [passwordDigest, setPasswordDigest] = useState<string | null>(() =>
     localStorage.getItem(PASSWORD_KEY),
   );
+  const [loading, setLoading] = useState(true);
 
   const [data, setData] = useState<AdminData>(() => {
+    // Start with localStorage as instant fallback while Supabase loads
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) return defaultData;
     try {
-      // Spread over defaults so content added in later code versions is never
-      // missing when older stored payloads are loaded.
       const parsed = JSON.parse(stored) as Partial<AdminData>;
       return {
-        site: { ...defaultData.site, ...parsed.site },
-        hero: { ...defaultData.hero, ...parsed.hero },
-        nav: parsed.nav ?? defaultData.nav,
-        copy: { ...defaultData.copy, ...parsed.copy },
-        socials: parsed.socials ?? defaultData.socials,
-        services: parsed.services ?? defaultData.services,
-        divisions: parsed.divisions ?? defaultData.divisions,
-        projects: parsed.projects ?? defaultData.projects,
-        product: { ...defaultData.product, ...parsed.product },
-        updatedAt: parsed.updatedAt ?? null,
+        site:      { ...defaultData.site,    ...parsed.site    },
+        hero:      { ...defaultData.hero,    ...parsed.hero    },
+        nav:       parsed.nav                ?? defaultData.nav,
+        copy:      { ...defaultData.copy,    ...parsed.copy    },
+        socials:   parsed.socials            ?? defaultData.socials,
+        services:  parsed.services           ?? defaultData.services,
+        divisions: parsed.divisions          ?? defaultData.divisions,
+        projects:  parsed.projects           ?? defaultData.projects,
+        product:   { ...defaultData.product, ...parsed.product },
+        updatedAt: parsed.updatedAt          ?? null,
       };
     } catch {
       return defaultData;
     }
   });
 
+  // ── Load from Supabase on mount ──────────────────────────────────────────
   useEffect(() => {
+    loadContent().then((remote) => {
+      if (remote) {
+        const parsed = remote as Partial<AdminData>;
+        const merged: AdminData = {
+          site:      { ...defaultData.site,    ...parsed.site    },
+          hero:      { ...defaultData.hero,    ...parsed.hero    },
+          nav:       parsed.nav                ?? defaultData.nav,
+          copy:      { ...defaultData.copy,    ...parsed.copy    },
+          socials:   parsed.socials            ?? defaultData.socials,
+          services:  parsed.services           ?? defaultData.services,
+          divisions: parsed.divisions          ?? defaultData.divisions,
+          projects:  parsed.projects           ?? defaultData.projects,
+          product:   { ...defaultData.product, ...parsed.product },
+          updatedAt: parsed.updatedAt          ?? null,
+        };
+        setData(merged);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      }
+      setLoading(false);
+    });
+  }, []);
+
+  // ── Persist to localStorage + Supabase on every data change ─────────────
+  useEffect(() => {
+    if (loading) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  }, [data]);
+    saveContent(data as unknown as Record<string, unknown>);
+  }, [data, loading]);
 
   useEffect(() => {
     if (isAuthenticated) sessionStorage.setItem(AUTH_KEY, "true");

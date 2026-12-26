@@ -1,0 +1,1 @@
+import{j as t}from"./motion-BEbqwWkr.js";import{e}from"./vendor-CVPTJd4w.js";import{u as o,p as a}from"./index-CFVqDzwl.js";import"./icons-CibzOxHM.js";function u({children:r}){const{isAuthenticated:i}=o();return i?t.jsx(t.Fragment,{children:r}):t.jsx(e,{to:a.adminLogin,replace:!0})}export{u as AdminGuard};
