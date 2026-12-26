@@ -1,0 +1,1 @@
+import{a as e}from"./motion-BEbqwWkr.js";function c(r=2200){const[s,o]=e.useState(!1),t=e.useRef(void 0),a=e.useCallback(()=>{o(!0),window.clearTimeout(t.current),t.current=window.setTimeout(()=>o(!1),r)},[r]);return e.useEffect(()=>()=>window.clearTimeout(t.current),[]),{saved:s,notify:a}}export{c as u};
