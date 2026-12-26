@@ -119,7 +119,7 @@ export function HeroSection() {
       {/* Edge-to-Edge Architectural Metrics Strip */}
       <div className="w-full border-t border-[#A7B0BE]/60 bg-white/55 px-4 py-8 sm:px-10 lg:px-16">
         <motion.div
-          className="grid grid-cols-2 gap-8 lg:grid-cols-4"
+          className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:grid-cols-4"
           variants={staggerContainer}
           initial="hidden"
           whileInView="show"

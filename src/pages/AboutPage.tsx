@@ -196,7 +196,7 @@ export function AboutPage() {
         </motion.div>
 
         <motion.div
-          className="mt-14 grid gap-8 md:grid-cols-3"
+          className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3"
           variants={container}
           initial="hidden"
           whileInView="show"

@@ -88,46 +88,44 @@ export function LubaCafeDemo() {
         </div>
       </div>
 
-      {/* Tabs — scrollable on mobile */}
-      <div className="flex border-b border-[#A7B0BE] bg-white/40 px-4 pt-3 overflow-x-auto scrollbar-hide">
-        <div className="flex min-w-max">
+      {/* Tabs — equal width, always fit on mobile */}
+      <div className="grid grid-cols-3 border-b border-[#A7B0BE] bg-white/40">
         <button
           onClick={() => setActiveTab("pos")}
           className={cn(
-            "flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-t-lg transition border-t border-x cursor-pointer",
+            "flex flex-col items-center justify-center gap-1 px-2 py-2.5 text-[0.6rem] font-bold uppercase tracking-wider transition border-t border-x cursor-pointer",
             activeTab === "pos"
               ? "bg-[#0E2746] text-[#FFFFFF] border-[#0E2746] -mb-px"
               : "border-transparent text-[#0E2746]/70 hover:text-[#0E2746]"
           )}
         >
-          <FiCoffee className="h-3.5 w-3.5" />
-          <span>POS Terminal</span>
+          <FiCoffee className="h-4 w-4" />
+          <span>POS</span>
         </button>
         <button
           onClick={() => setActiveTab("ledger")}
           className={cn(
-            "flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-t-lg transition border-t border-x cursor-pointer",
+            "flex flex-col items-center justify-center gap-1 px-2 py-2.5 text-[0.6rem] font-bold uppercase tracking-wider transition border-t border-x cursor-pointer",
             activeTab === "ledger"
               ? "bg-[#0E2746] text-[#FFFFFF] border-[#0E2746] -mb-px"
               : "border-transparent text-[#0E2746]/70 hover:text-[#0E2746]"
           )}
         >
-          <FiDollarSign className="h-3.5 w-3.5" />
-          <span>Payment Recording</span>
+          <FiDollarSign className="h-4 w-4" />
+          <span>Payment</span>
         </button>
         <button
           onClick={() => setActiveTab("audit")}
           className={cn(
-            "flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider rounded-t-lg transition border-t border-x cursor-pointer",
+            "flex flex-col items-center justify-center gap-1 px-2 py-2.5 text-[0.6rem] font-bold uppercase tracking-wider transition border-t border-x cursor-pointer",
             activeTab === "audit"
               ? "bg-[#0E2746] text-[#FFFFFF] border-[#0E2746] -mb-px"
               : "border-transparent text-[#0E2746]/70 hover:text-[#0E2746]"
           )}
         >
-          <FiShield className="h-3.5 w-3.5" />
-          <span>Audit Ledger</span>
+          <FiShield className="h-4 w-4" />
+          <span>Audit</span>
         </button>
-        </div>
       </div>
 
       {/* Tab Contents */}
@@ -274,7 +272,7 @@ export function LubaCafeDemo() {
                     <p className="text-xs font-bold text-[#0E2746] uppercase tracking-wider">
                       Ticket Balance to Settle
                     </p>
-                    <p className="font-sans text-3xl font-bold text-[#0E2746]">${subtotal.toFixed(2)}</p>
+                    <p className="font-sans text-xl font-bold text-[#0E2746]">${subtotal.toFixed(2)}</p>
                   </div>
                   <span className="text-right text-xs text-[#A7B0BE] font-medium leading-tight">
                     Strict manual record.
@@ -332,7 +330,7 @@ export function LubaCafeDemo() {
               transition={{ duration: 0.18, ease: "easeOut" }}
               className="space-y-4"
             >
-              <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                 <div className="rounded-xl border border-[#A7B0BE] bg-white/40 p-3">
                   <span className="block text-[0.65rem] uppercase font-bold text-[#A7B0BE]">Verified Cash</span>
                   <span className="font-sans text-base font-bold text-[#0E2746]">$312.50</span>

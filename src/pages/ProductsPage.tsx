@@ -107,7 +107,7 @@ export function ProductsPage() {
             icon={<FiShoppingBag className="h-4 w-4" />}
           />
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {cafeProduct.facts.map((fact) => (
               <div
                 key={fact}

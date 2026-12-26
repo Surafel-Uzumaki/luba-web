@@ -139,7 +139,7 @@ export function LubaLearnRegisterPage() {
           >
             <a
               href={`mailto:${site.email}?subject=LUBA Learn – Notify Me When Registration Opens`}
-              className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0E2746] shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-200"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#0E2746] shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-200"
             >
               <FiMail className="h-4 w-4" />
               Notify Me When Open
@@ -159,7 +159,7 @@ export function LubaLearnRegisterPage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.45 }}
-            className="mt-16 pt-10 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-2xl"
+            className="mt-16 pt-10 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl"
           >
             {stats.map((s) => (
               <div key={s.label}>
@@ -270,7 +270,7 @@ export function LubaLearnRegisterPage() {
           </div>
           <a
             href={`mailto:${site.email}?subject=LUBA Learn – Notify Me When Registration Opens`}
-            className="shrink-0 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0E2746] hover:bg-[#E8ECF2] hover:-translate-y-0.5 shadow-lg transition-all duration-200"
+            className="shrink-0 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#0E2746] hover:bg-[#E8ECF2] hover:-translate-y-0.5 shadow-lg transition-all duration-200"
           >
             <FiStar className="h-4 w-4" />
             Get Early Notification

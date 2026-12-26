@@ -49,7 +49,7 @@ export function LubaLogo({ className, theme = "light", size = "md" }: LubaLogoPr
         </span>
         {/* "TECHNOLOGIES GROUP" */}
         <span
-          className="font-sans font-medium uppercase leading-none whitespace-nowrap"
+          className="font-sans font-medium uppercase leading-none text-[0.55rem] sm:text-[0.58rem]"
           style={{ fontSize: tagSize, letterSpacing: tagLS, color: tagCol }}
         >
           Technologies Group
